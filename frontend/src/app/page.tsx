@@ -16,11 +16,9 @@ import {
   Landmark, 
   ScrollText, 
   Microscope, 
-  Shield, 
   ChevronRight
 } from 'lucide-react';
 import { Hero } from '@/components/Hero';
-import { CollectorClub } from '@/components/CollectorClub';
 import { INITIAL_STAMPS, StampItem } from '@/data/stamps';
 import { useStore } from '@/context/StoreContext';
 import { useCatalogCategories } from '@/hooks/useCatalogCategories';
@@ -476,116 +474,7 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. GARANTÍA POSTAL Y SERVICIOS OFICIALES DE BÓVEDA                      */}
-      {/* ========================================================================= */}
-      <section className="py-20 bg-[#FECC36] text-[#102542] border-t-4 border-[#E5B728] border-b-2 border-[#E5B728] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#102542] text-[#FECC36] text-xs font-bold tracking-wide shadow-md">
-                <Shield className="w-3.5 h-3.5 text-[#FECC36]" />
-                <span>Rigor Notarial y Pericial Oficial</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102542] tracking-tight">
-                Garantía y Fe Pública de la Agencia Postal
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#102542]/85 leading-relaxed font-medium">
-                Toda pieza adquirida a través de la plataforma oficial goza de la garantía soberana del Estado boliviano. Nuestro equipo pericial audita cada ejemplar mediante microscopía y espectrometría UV.
-              </p>
-
-              <div className="space-y-3.5 pt-2">
-                <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm p-3.5 rounded-2xl border border-white/80 shadow-xs">
-                  <CheckCircle2 className="w-5 h-5 text-[#102542] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#102542] text-sm font-black block">Certificado Notarial Foliado con QR</strong>
-                    <span className="text-xs text-[#102542]/80 font-medium">Cada orden de bóveda incluye su acta física sellada en seco con código criptográfico de serie.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm p-3.5 rounded-2xl border border-white/80 shadow-xs">
-                  <CheckCircle2 className="w-5 h-5 text-[#102542] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#102542] text-sm font-black block">Protección Glassine Libre de Ácido</strong>
-                    <span className="text-xs text-[#102542]/80 font-medium">Embalaje individual con polímeros y fibras libres de lignina para salvaguardar la goma centenaria.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm p-3.5 rounded-2xl border border-white/80 shadow-xs">
-                  <CheckCircle2 className="w-5 h-5 text-[#102542] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#102542] text-sm font-black block">Custodia Climatizada Controlada</strong>
-                    <span className="text-xs text-[#102542]/80 font-medium">Bóvedas con 50% de humedad relativa y 20°C constantes para impedir hongos u óxido filatélico.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-3">
-                <Link
-                  href="/certificacion"
-                  className="inline-flex items-center gap-2 text-xs font-black bg-[#102542] hover:bg-[#2C63AC] text-[#FECC36] px-6 py-3 rounded-xl shadow-lg transition hover:scale-105 active:scale-95"
-                >
-                  <span>Conocer más sobre el protocolo de peritaje y certificación notarial</span>
-                  <ArrowRight className="w-4 h-4 text-[#FECC36]" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Certificado de Muestra */}
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-sm bg-white text-[#102542] p-8 rounded-3xl border-3 border-[#102542] shadow-2xl relative rotate-1 hover:rotate-0 transition-transform duration-300">
-                <div className="text-center pb-4 border-b border-[#E2DDD5]">
-                  <span className="text-[10px] uppercase tracking-widest text-[#8A6800] font-black block">
-                    Correos de Bolivia
-                  </span>
-                  <h4 className="text-base font-black text-[#102542] mt-1">
-                    ACTA DE CERTIFICACIÓN NOTARIAL
-                  </h4>
-                  <span className="text-[10px] text-slate-500 font-mono">Bóveda Central • Protocolo UPU</span>
-                </div>
-
-                <div className="py-4 space-y-2 text-xs font-mono text-slate-700">
-                  <div className="flex justify-between">
-                    <span>FÓLIO NOTARIAL:</span>
-                    <strong className="text-[#102542]">BO-CERT-2026-994</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>ESTADO GOMA:</span>
-                    <strong className="text-emerald-700 font-bold">MINT NH / GEM</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>AUDITORÍA UV:</span>
-                    <strong className="text-[#102542]">CONFORME 100%</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>PROCEDENCIA:</span>
-                    <strong className="text-[#102542]">Bóveda Soberana</strong>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#E2DDD5] text-center">
-                  <span className="inline-block px-4 py-1.5 bg-[#102542] text-amber-200 text-[10px] font-semibold rounded-lg uppercase tracking-wider">
-                    Sello Notarial en Seco Aprobado
-                  </span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 7. CLUB DE COLECCIONISTAS (PRIORIDAD DE EMISIONES)                       */}
-      {/* ========================================================================= */}
-      <CollectorClub />
-
-      {/* ========================================================================= */}
-      {/* 8. MODAL DE INSPECCIÓN ÓPTICA 10x                                        */}
+      {/* 6. MODAL DE INSPECCIÓN ÓPTICA 10x                                        */}
       {/* ========================================================================= */}
       <StampInspectorModal
         stamp={inspectingStamp}

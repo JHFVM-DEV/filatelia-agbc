@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef, Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ShieldCheck, Award, Lock, Sparkles, ChevronRight, PackageCheck } from 'lucide-react';
+import { ShieldCheck, Award, Lock, ChevronRight, PackageCheck } from 'lucide-react';
 import { CatalogSection } from '@/components/CatalogSection';
 import { INITIAL_STAMPS, StampItem } from '@/data/stamps';
 import { useStore } from '@/context/StoreContext';
@@ -114,28 +114,12 @@ function CatalogContent() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#102542] text-[#FECC36] text-xs font-bold tracking-wide shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[#FECC36]" />
-                <span>Acervo Numismático & Postal Oficial</span>
-              </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102542] tracking-tight">
                 Catálogo de Sellos y Emisiones
               </h1>
               <p className="text-sm sm:text-base text-[#102542]/85 leading-relaxed font-medium">
-                Explore nuestra colección de sellos conmemorativos, primeras emisiones de 1866, hojitas bloque de gala y material de conservación con peritaje científico y certificado notarial de autenticidad.
+                Explore nuestra colección de sellos conmemorativos, primeras emisiones de 1866, hojitas bloque de gala y material de conservación.
               </p>
-            </div>
-
-            {/* Quick Guarantees Pill */}
-            <div className="flex flex-wrap md:flex-col gap-2 shrink-0 text-xs">
-              <div className="flex items-center gap-2 bg-[#102542] px-3.5 py-2 rounded-xl text-white text-xs font-bold shadow-sm">
-                <ShieldCheck className="w-4 h-4 text-[#FECC36]" />
-                <span>Goma Original MNH Auditada</span>
-              </div>
-              <div className="flex items-center gap-2 bg-[#102542] px-3.5 py-2 rounded-xl text-white text-xs font-bold shadow-sm">
-                <Award className="w-4 h-4 text-[#FECC36]" />
-                <span>Certificado Notarial Foliado</span>
-              </div>
             </div>
           </div>
         </div>
