@@ -33,6 +33,36 @@ export default function AdminProductsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [updatingStockId, setUpdatingStockId] = useState<number | null>(null);
   const stockUpdatePending = useRef(false);
+  const deleteDialog = useRef<HTMLDialogElement>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{
+    id: number; catalog_code: string; name: string; stock: number;
+  } | null>(null);
+  const [deleteError, setDeleteError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  const handleDelete = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      const token = localStorage.getItem('filatelia_token');
+      const response = await fetch(`${API_BASE_URL}/api/admin/products/${deleteTarget.id}`, {
+        method: 'DELETE',
+        headers: {
+          Accept: 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      await readAdminResponse(response);
+      setProducts(current => current.filter(piece => piece.id !== deleteTarget.id));
+      deleteDialog.current?.close();
+      await fetchProducts();
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : 'No se pudo eliminar la pieza.');
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const [createImages, setCreateImages] = useState<ProductImages>({ front: null, back: null });
   const [editImages, setEditImages] = useState<ProductImages>({ front: null, back: null });
@@ -422,6 +452,21 @@ export default function AdminProductsPage() {
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
+                        <button
+                          type="button"
+                          disabled={updatingStockId === product.id || deleting}
+                          aria-label={`Eliminar pieza ${product.catalog_code}`}
+                          title="Eliminar pieza"
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-400/40 p-1.5 text-xs text-red-200 hover:bg-red-900 disabled:opacity-50"
+                          onClick={() => {
+                            setDeleteTarget(product);
+                            setDeleteError('');
+                            deleteDialog.current?.showModal();
+                          }}
+                        >
+                          <Trash2 aria-hidden="true" className="h-4 w-4" />
+                          Eliminar
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -431,6 +476,30 @@ export default function AdminProductsPage() {
           </div>
         )}
       </div>
+
+      <dialog
+        ref={deleteDialog}
+        aria-labelledby="delete-piece-title"
+        onCancel={event => { if (deleting) event.preventDefault(); }}
+        onClose={() => setDeleteTarget(null)}
+        className="m-auto w-[92vw] max-w-md rounded-2xl border border-slate-600 bg-[#102542] p-6 text-white shadow-xl backdrop:bg-black/70"
+      >
+        <h2 id="delete-piece-title" className="text-xl font-bold">¿Eliminar esta pieza?</h2>
+        <p className="mt-4 font-semibold text-amber-300">{deleteTarget?.catalog_code} · {deleteTarget?.name}</p>
+        <p className="mt-2 text-sm">Existencias registradas: {deleteTarget?.stock}</p>
+        <p className="mt-3 text-sm text-slate-200">
+          La eliminación es permanente. El sistema protege las piezas con pedidos o movimientos de inventario.
+        </p>
+        {deleteError && <p role="alert" className="mt-3 text-sm text-red-200">{deleteError}</p>}
+        <div className="mt-6 flex flex-wrap justify-end gap-3 text-sm font-bold">
+          <button type="button" disabled={deleting} onClick={() => deleteDialog.current?.close()}
+            className="rounded-lg border border-slate-500 px-4 py-2">Cancelar</button>
+          <button type="button" disabled={deleting} onClick={handleDelete}
+            className="rounded-lg bg-red-700 px-4 py-2 hover:bg-red-800 disabled:opacity-50">
+            {deleting ? 'Eliminando…' : 'Eliminar pieza'}
+          </button>
+        </div>
+      </dialog>
 
       {/* Edit Product Modal */}
       {editingProduct && (

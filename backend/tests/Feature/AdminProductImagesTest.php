@@ -98,6 +98,15 @@ class AdminProductImagesTest extends TestCase
         $this->actingAs($client, 'sanctum')->getJson('/api/admin/users')->assertForbidden();
     }
 
+    public function test_deleting_a_piece_without_history_removes_it_from_the_cached_catalog(): void
+    {
+        $id = $this->postJson('/api/admin/products', $this->payload())->json('product.id');
+        $this->getJson('/api/products')->assertOk()->assertJsonCount(1, 'data');
+        $this->deleteJson('/api/admin/products/' . $id)->assertOk()->assertJsonPath('success', true);
+        $this->assertDatabaseMissing('products', ['id' => $id]);
+        $this->getJson('/api/products')->assertOk()->assertJsonCount(0, 'data');
+    }
+
     public function test_product_with_order_history_cannot_be_deleted_but_can_be_deactivated(): void
     {
         $id = $this->postJson('/api/admin/products', $this->payload())->json('product.id');
