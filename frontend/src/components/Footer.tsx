@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, Mail, Phone, MapPin, Award, CheckCircle2, FileText, Lock } from 'lucide-react';
+import { ShieldCheck, Mail, Phone, MapPin, Award, CheckCircle2, FileText } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -11,14 +11,14 @@ export const Footer: React.FC = () => {
       <div className="h-2 bg-[#FECC36] w-full absolute top-0 left-0" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          
+
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3.5">
               <div className="relative h-14 w-12 sm:w-[52px] bg-white rounded-xl p-1 shadow-md border border-white/20 flex items-center justify-center shrink-0">
-                <Image 
+                <Image
                   src="/images/FILATELIA-1.png?v=3"
-                  alt="Logo Filatelia Oficial" 
+                  alt="Logo Filatelia Oficial"
                   width={56}
                   height={56}
                   style={{ width: 'auto', height: '100%' }}
@@ -27,11 +27,11 @@ export const Footer: React.FC = () => {
               </div>
 
               <div>
-                <Image 
-                  src="/images/cropped-LOGOcen.png" 
-                  alt="Correos de Bolivia" 
-                  width={140} 
-                  height={34} 
+                <Image
+                  src="/images/cropped-LOGOcen.png"
+                  alt="Correos de Bolivia"
+                  width={140}
+                  height={34}
                   className="h-8 w-auto object-contain brightness-0 invert opacity-95"
                 />
                 <span className="block text-[10px] tracking-widest text-[#FECC36] uppercase font-bold mt-1">
@@ -47,9 +47,6 @@ export const Footer: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="px-3.5 py-1 rounded-full bg-white/[0.06] text-[#FECC36] text-[11px] font-bold flex items-center gap-1.5 shadow-sm border border-[#FECC36]/30">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#FECC36]" /> Estado Miembro UPU (Unión Postal Universal)
-              </span>
-              <span className="px-3.5 py-1 rounded-full bg-white/[0.06] text-slate-200 text-[11px] font-medium flex items-center gap-1.5 shadow-sm border border-white/10">
-                <Lock className="w-3 h-3 text-[#FECC36]" /> Custodia en Bóveda Climatizada
               </span>
             </div>
           </div>
