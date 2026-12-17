@@ -16,7 +16,9 @@ function component(file, extra = {}) {
     'lucide-react': require('lucide-react'),
     'next/image': () => null,
     '@/lib/site-analytics': { trackSiteEvent: (type, details) => events.push({ type, details }) },
+    '@/lib/category-cover': { categoryCover: () => undefined },
     './PurchaseBanner': { PurchaseBanner: () => null, canPurchase: () => true },
+    '@/hooks/useCatalogCategories': { useCatalogCategories: () => ({ categories: [{ slug: 'sellos-y-series', name: 'Sellos y Series' }], loaded: true, error: null }) },
     '@/data/stamps': { CATEGORIES_LIST: [{ id: 'all', name: 'Todo el Catálogo' }, { id: 'sellos-y-series', name: 'Sellos y Series' }] },
     ...extra,
   };

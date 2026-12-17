@@ -99,7 +99,7 @@ const TIMELINE_EVENTS: TimelineEvent[] = [
       'Emisión conmemorativa de lujo con tintas metalizadas en oro de 24 quilates, microtextos criptográficos de seguridad y papel verjurado especial. Una joya para custodiar en bóveda que celebra dos siglos de vida independiente.',
     technicalDetails: {
       printing: 'Calcografía combinada con estampado en oro de 24K y barniz UV sectorizado',
-      rarity: 'Emisión limitada de 5.000 ejemplares certificados',
+      rarity: 'Emisión limitada de 5.000 ejemplares',
       denomination: 'Edición Numismática Especial Bicentenario',
       significance: 'Hito cumbre del patrimonio filatélico de la nación',
     },

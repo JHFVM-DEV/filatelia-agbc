@@ -228,7 +228,7 @@ export default function AdminProductsPage() {
             </span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Gestión de inventario físico, precios oficiales, rareza y certificados notariales.
+            Gestión de inventario, precios e información de emisiones.
           </p>
         </div>
 
@@ -326,7 +326,7 @@ export default function AdminProductsPage() {
                   <th className="py-3.5 px-4">Rareza</th>
                   <th className="py-3.5 px-4 text-center">Stock Físico</th>
                   <th className="py-3.5 px-4">Precio Oficial</th>
-                  <th className="py-3.5 px-4 text-center">Certificado</th>
+                  <th className="py-3.5 px-4 text-center">Registro</th>
                   <th className="py-3.5 px-4 text-right">Acciones</th>
                 </tr>
               </thead>

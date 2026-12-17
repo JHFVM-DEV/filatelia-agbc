@@ -10,42 +10,12 @@ interface FAQItem {
 }
 
 const FAQS: FAQItem[] = [
-  {
-    category: 'Autenticidad & Peritaje',
-    question: '¿Cómo garantizan que un sello catalogado como MINT NH conserve su goma virgen original?',
-    answer:
-      'Cada ejemplar es examinado por peritos filatélicos bajo lámparas ultravioleta UV-A (365nm) y UV-C (254nm), descartando cualquier residuo químico de lavado o re-engomado moderno. Además, se audita la profundidad del diente y la tensión de las fibras con microscopía digital 40x antes de certificarlo.',
-  },
-  {
-    category: 'Pagos & Liquidación',
-    question: '¿Cuáles son las modalidades oficiales de pago disponibles?',
-    answer:
-      'Aceptamos transferencias mediante código QR interoperable de la banca boliviana (Banco Unión, BCP, Banco Mercantil, etc.), tarjetas de crédito/débito internacionales (Visa / Mastercard) y retiro con pago presencial en las ventanillas de la Bóveda Central de Correos en La Paz.',
-  },
-  {
-    category: 'Seguridad & Entrega',
-    question: '¿Cómo protegen los sellos contra dobleces, presiones o la humedad del transporte?',
-    answer:
-      'Todas las piezas se introducen en camisas de papel glassine neutro (pH 7.0-7.5) libres de ácido, emparedadas entre dos placas rígidas de polipropileno indeformable y selladas al vacío con precinto holográfico inviolable de Correos de Bolivia.',
-  },
-  {
-    category: 'Tasaciones & Servicios',
-    question: '¿Puedo solicitar la tasación o peritaje de mi propia colección filatélica heredada?',
-    answer:
-      'Sí. Correos de Bolivia y su equipo de curadores ofrecen servicios de catalogación, autenticación y tasación notarial de colecciones particulares. Puede coordinar una cita con el curador a través del correo oficial filatelia@correosbolivia.gob.bo.',
-  },
-  {
-    category: 'Garantía & Devoluciones',
-    question: '¿Qué garantía tengo si el ejemplar recibido no satisface mis expectativas de coleccionista?',
-    answer:
-      'Ofrecemos una Garantía de Bóveda de 15 días calendario a partir de la recepción. Si el estado de la goma o el dentado no coincide con la ficha técnica provista, el coleccionista puede solicitar el reemplazo por otra pieza del mismo rango o el reintegro total de su dinero.',
-  },
-  {
-    category: 'Documentación Oficial',
-    question: '¿Las compras incluyen certificado físico de procedencia?',
-    answer:
-      'Todas las órdenes superiores a 200 BOB o catalogadas como "Pieza de Museo" / "Muy Raro" incluyen un Certificado Notarial de Autenticidad foliado y con sello en relieve en seco de Correos de Bolivia.',
-  },
+  { category: 'Estado de conservación', question: '¿Qué diferencia hay entre MN y MNH?', answer: 'MN indica un sello nuevo sin uso postal. MNH (Mint Never Hinged) precisa que conserva goma original sin huella de charnela. Consulte el estado descrito en la ficha de cada pieza.' },
+  { category: 'Adquisiciones', question: '¿Dónde consulto la disponibilidad?', answer: 'La sección Disponibilidad de sellos muestra las piezas que pueden adquirirse. Patrimonio de sellos permite explorar también las emisiones sin existencias actuales.' },
+  { category: 'Envíos', question: '¿Cómo consulto las opciones de entrega nacional e internacional?', answer: 'Consulte los destinos, costos y condiciones de envío al preparar su pedido o mediante los canales de atención publicados.' },
+  { category: 'Colecciones', question: '¿Cómo encuentro una emisión para mi colección?', answer: 'Puede buscar por nombre o código, filtrar por temática y año de emisión, y ordenar desde las piezas más antiguas o más recientes.' },
+  { category: 'Información de la pieza', question: '¿Qué valor facial se indica en los dípticos y trípticos?', answer: 'La ficha indica la suma de las denominaciones del conjunto completo mostrado en la imagen. El valor facial y el precio de venta son datos independientes.' },
+  { category: 'Pedidos', question: '¿Dónde consulto el comprobante y el estado de mi pedido?', answer: 'Puede consultar sus adquisiciones y el estado de sus pedidos desde su cuenta.' },
 ];
 
 export const FAQSection: React.FC = () => {
@@ -68,7 +38,7 @@ export const FAQSection: React.FC = () => {
             Preguntas Frecuentes de Coleccionistas
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[#102542]/85 max-w-2xl mx-auto font-medium leading-relaxed">
-            Todo lo que necesita saber sobre el peritaje de goma, modalidades de liquidación y los protocolos de custodia de la bóveda postal.
+            Información sobre estados de conservación, disponibilidad, emisiones y pedidos.
           </p>
         </div>
       </div>

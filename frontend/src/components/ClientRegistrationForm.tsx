@@ -148,7 +148,7 @@ export const ClientRegistrationForm: React.FC = () => {
             Registro Oficial
           </h1>
           <p className="mt-1.5 text-xs sm:text-sm text-[#5A554E] max-w-md mx-auto">
-            Plataforma Filatélica Oficial de <strong>Correos de Bolivia</strong>. Adquiera piezas postales de colección bajo custodia y certificación notariada.
+            Plataforma Filatélica Oficial de <strong>Correos de Bolivia</strong>. Adquiera piezas postales de colección emitidas en Bolivia.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export const ClientRegistrationForm: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                 <div className="flex-1">
                   <p>{successInfo}</p>
-                  <p className="font-normal text-emerald-700 mt-0.5">Redirigiendo al catálogo oficial de piezas...</p>
+                  <p className="font-normal text-emerald-700 mt-0.5">Redirigiendo al colección filatélica oficial de piezas...</p>
                 </div>
               </div>
             )}
@@ -225,7 +225,7 @@ export const ClientRegistrationForm: React.FC = () => {
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-[#64748B]">
-                  Se utilizará para notificaciones de despacho y certificados de autenticidad.
+                  Se utilizará para notificaciones de pedidos y despacho.
                 </p>
               </div>
 
@@ -360,11 +360,11 @@ export const ClientRegistrationForm: React.FC = () => {
 
           </div>
 
-          {/* Pie de Garantías Notariales */}
+          {/* Información de la cuenta */}
           <div className="bg-[#FAF8F0] px-6 py-4 border-t border-[#E2DDD5] grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-[#64748B]">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#102542] shrink-0" />
-              <span>Autenticidad pericial y archivo seguro</span>
+              <span>Información de pedidos en su cuenta</span>
             </div>
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-[#102542] shrink-0" />

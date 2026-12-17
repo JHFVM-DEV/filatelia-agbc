@@ -206,7 +206,7 @@ export default function AdminLayout({
           name: 'Mesa de Despacho',
           href: '/admin/mesa-despacho',
           icon: Box,
-          description: 'Empaque Glassine y operaciones',
+          description: 'Preparación del pedido y operaciones',
           module: 'Despacho',
         },
         {

@@ -20,6 +20,7 @@ const StampInspectorModal = dynamic(
 function CatalogContent() {
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get('categoria') || undefined;
+  const section = searchParams.get('seccion') === 'disponibilidad' ? 'disponibilidad' : 'patrimonio';
   const linkedPiece = searchParams.get('pieza');
   const [dismissedPiece, setDismissedPiece] = useState<string | null>(null);
 
@@ -42,7 +43,7 @@ function CatalogContent() {
         const response = await fetch(`${API_BASE_URL}/api/products/${encodeURIComponent(slug)}`, { signal: controller.signal });
         const json = await response.json();
         if (!response.ok || !json.success || !json.data) {
-          throw new Error(response.status === 404 || json.data?.is_active === false ? 'Esta pieza no está disponible en el catálogo.' : 'No se pudo cargar la ficha. Recarga la página para intentarlo de nuevo.');
+          throw new Error(response.status === 404 || json.data?.is_active === false ? 'Esta pieza no está disponible en la colección filatélica.' : 'No se pudo cargar la ficha. Recarga la página para intentarlo de nuevo.');
         }
         setLinkedResult({ slug, stamp: mapCatalogProduct(json.data as CatalogProduct), error: null });
       } catch (error) {
@@ -60,7 +61,7 @@ function CatalogContent() {
     addToCart(linkedStamp);
   }, [action, isStoreReady, currentUser, linkedStamp, linkedPiece, addToCart]);
 
-  // Sincronizar catálogo con API de Laravel si está disponible
+  // Sincronizar colección filatélica con API de Laravel si está disponible
   useEffect(() => {
     let disposed = false;
     let controller: AbortController | undefined;
@@ -109,16 +110,16 @@ function CatalogContent() {
               Inicio
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#102542]/60" />
-            <span className="text-[#102542] font-extrabold">Catálogo y Emisiones</span>
+            <span className="text-[#102542] font-extrabold">Colección Filatélica y Emisiones</span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102542] tracking-tight">
-                Catálogo de Sellos y Emisiones
+                Colección Filatélica de Sellos y Emisiones
               </h1>
               <p className="text-sm sm:text-base text-[#102542]/85 leading-relaxed font-medium">
-                Explore nuestra colección de sellos conmemorativos, primeras emisiones de 1866, hojitas bloque de gala y material de conservación.
+                Descubra Bolivia a través de sus emisiones. Explore las series por temática y consulte la disponibilidad para su colección en Bolivia o en el exterior.
               </p>
             </div>
           </div>
@@ -129,7 +130,8 @@ function CatalogContent() {
       {linkedError && <p role="alert" className="mx-auto max-w-7xl px-6 py-4 text-sm text-red-700">{linkedError}</p>}
       {/* Main Catalog with Filters & Museum Cards */}
       <CatalogSection
-        key={urlCategory || 'all'}
+        key={`${urlCategory || 'all'}-${section}`}
+        initialSection={section}
         stamps={stamps}
         onInspect={(stamp) => setInspectingStamp(stamp)}
         onAddToCart={addToCart}
@@ -153,24 +155,24 @@ function CatalogContent() {
             <div className="flex items-center gap-3 bg-[#102542]/60 p-4 rounded-xl border border-slate-700">
               <ShieldCheck className="w-6 h-6 text-[#FECC36] shrink-0" />
               <div>
-                <strong className="block text-white font-bold">Autenticidad Notarial</strong>
-                <span>Certificado físico sellado en seco para piezas de colección.</span>
+                <strong className="block text-white font-bold">Emisiones bolivianas</strong>
+                <span>Historia, cultura y naturaleza en cada emisión.</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3 bg-[#102542]/60 p-4 rounded-xl border border-slate-700">
               <Lock className="w-6 h-6 text-[#FECC36] shrink-0" />
               <div>
-                <strong className="block text-white font-bold">Protección Glassine</strong>
-                <span>Empaque neutro libre de ácido para resguardar la goma.</span>
+                <strong className="block text-white font-bold">Valor de franqueo</strong>
+                <span>El valor facial indica el importe postal impreso. En dípticos y trípticos se muestra la suma de los sellos.</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3 bg-[#102542]/60 p-4 rounded-xl border border-slate-700">
               <Award className="w-6 h-6 text-[#FECC36] shrink-0" />
               <div>
-                <strong className="block text-white font-bold">Garantía UPU</strong>
-                <span>Piezas homologadas bajo normas postales internacionales.</span>
+                <strong className="block text-white font-bold">Unión Postal Universal</strong>
+                <span>El correo boliviano en el contexto postal internacional.</span>
               </div>
             </div>
           </div>

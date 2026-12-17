@@ -65,7 +65,7 @@ export function Hero({ stamps, onInspect }: HeroProps) {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="mb-6 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] sm:text-xs">
-              <span className="h-px w-8 bg-[#102542]" aria-hidden="true" />Catálogo oficial
+              <span className="h-px w-8 bg-[#102542]" aria-hidden="true" />Colección Filatélica oficial
             </p>
             <h1 id="collector-hero-title" className="max-w-xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl xl:text-[3.5rem]">
               La historia de Bolivia,<br /><span className="font-serif font-normal italic">en tu colección.</span>
@@ -75,7 +75,7 @@ export function Hero({ stamps, onInspect }: HeroProps) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/catalogo" className={`inline-flex items-center justify-center gap-3 rounded-xl bg-[#102542] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#18395f] ${focus}`}>
-                <BookOpen className="h-4 w-4" /> Explorar catálogo <ArrowRight className="h-4 w-4" />
+                <BookOpen className="h-4 w-4" /> Explorar colección filatélica <ArrowRight className="h-4 w-4" />
               </Link>
               <button type="button" data-site-product={stamp.slug} onClick={() => onInspect(stamp)} className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#102542]/30 px-5 py-3.5 text-sm font-bold transition-colors hover:bg-white/35 ${focus}`}>
                 <ZoomIn className="h-4 w-4" /> Examinar sello

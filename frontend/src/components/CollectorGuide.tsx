@@ -13,8 +13,9 @@ interface GradeInfo {
 }
 
 const GRADES: GradeInfo[] = [
+  { code: 'MN', name: 'Mint / Nuevo', badgeColor: 'bg-blue-500/15 border-blue-500/40 text-blue-300', summary: 'Sello nuevo sin uso postal. MN por sí solo no indica si hubo charnela.', details: ['No presenta cancelación postal.', 'Consulte la ficha para conocer el estado de la goma.', 'MNH precisa que no hay huella de charnela.'], recommendation: 'Compare el estado descrito y las imágenes de cada ejemplar.' },
   {
-    code: 'MINT NH',
+    code: 'MNH / MINT NH',
     name: 'Goma Original Intacta (Never Hinged)',
     badgeColor: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
     summary: 'El estado de máxima pureza y cotización. El reverso conserva la goma original de imprenta sin rastro alguno de fijasellos ni manipulación.',
@@ -68,7 +69,7 @@ const GRADES: GradeInfo[] = [
 ];
 
 export const CollectorGuide: React.FC = () => {
-  const [selectedGrade, setSelectedGrade] = useState<string>('MINT NH');
+  const [selectedGrade, setSelectedGrade] = useState<string>('MNH / MINT NH');
   const activeGrade = GRADES.find((g) => g.code === selectedGrade) || GRADES[0];
 
   return (
@@ -139,7 +140,7 @@ export const CollectorGuide: React.FC = () => {
 
               <div className="space-y-2 pt-2">
                 <span className="text-xs font-bold text-[#102542] uppercase tracking-wider block">
-                  Rasgos Periciales Auditados:
+                  Características del estado:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {activeGrade.details.map((detail, idx) => (
@@ -165,7 +166,7 @@ export const CollectorGuide: React.FC = () => {
               </p>
 
               <div className="p-3 bg-[#102542] rounded-xl border border-white/10 text-[11px] text-slate-200">
-                💡 Todas las piezas catalogadas en nuestra bóveda como <strong>MINT NH</strong> son sometidas a espectrometría UV para certificar la ausencia de re-engomado o manipulaciones térmicas.
+                💡 <strong>MNH</strong> significa nuevo sin charnela. Revise el estado descrito y las imágenes de cada ejemplar.
               </div>
             </div>
           </div>

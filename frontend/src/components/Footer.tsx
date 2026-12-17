@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
-              Custodia, catalogación y expedición de patrimonio postal soberano del Estado Plurinacional de Bolivia. Proveemos a coleccionistas e instituciones ejemplares MINT certificados bajo normas internacionales de conservación filatélica.
+              Custodia, catalogación y expedición de patrimonio postal soberano del Estado Plurinacional de Bolivia. Proveemos a coleccionistas e instituciones emisiones bolivianas para colecciones nacionales e internacionales.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
               Colecciones Oficiales
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
-              <li><Link href="/catalogo" className="hover:text-[#FECC36] transition-colors duration-200">Todo el Catálogo</Link></li>
+              <li><Link href="/catalogo" className="hover:text-[#FECC36] transition-colors duration-200">Toda la Colección Filatélica</Link></li>
               <li><Link href="/catalogo?categoria=sellos-y-series" className="hover:text-[#FECC36] transition-colors duration-200">Sellos y Series</Link></li>
               <li><Link href="/catalogo?categoria=fauna-y-flora" className="hover:text-[#FECC36] transition-colors duration-200">Flora y Fauna</Link></li>
               <li><Link href="/catalogo?categoria=dipticos-y-tripticos" className="hover:text-[#FECC36] transition-colors duration-200">Dípticos y Trípticos</Link></li>
@@ -73,9 +73,9 @@ export const Footer: React.FC = () => {
               Garantía y Bóveda
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
-              <li><Link href="/certificacion" className="hover:text-[#FECC36] transition-colors duration-200">Protocolo Glassine Libre de Ácido</Link></li>
-              <li><Link href="/guia" className="hover:text-[#FECC36] transition-colors duration-200">Peritaje de Goma Original NH</Link></li>
-              <li><Link href="/certificacion" className="hover:text-[#FECC36] transition-colors duration-200">Certificados de Autenticidad ABC</Link></li>
+              <li><Link href="/catalogo?seccion=disponibilidad" className="hover:text-[#FECC36] transition-colors duration-200">Disponibilidad de sellos</Link></li>
+              <li><Link href="/guia" className="hover:text-[#FECC36] transition-colors duration-200">Guía de estados MN y MNH</Link></li>
+              <li><Link href="/catalogo?seccion=patrimonio" className="hover:text-[#FECC36] transition-colors duration-200">Patrimonio postal</Link></li>
               <li><Link href="/faqs" className="hover:text-[#FECC36] transition-colors duration-200">Envíos Blindados y Asegurados</Link></li>
               <li><Link href="/faqs" className="hover:text-[#FECC36] transition-colors duration-200">Políticas de Custodia y Devolución</Link></li>
             </ul>
@@ -111,7 +111,7 @@ export const Footer: React.FC = () => {
         <div className="mt-14 pt-6 border-t border-[#2C63AC] flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-3">
           <p>© 2026 Correos de Bolivia — Todos los derechos reservados. Filatelia Soberana & Numismática Postal.</p>
           <div className="flex items-center space-x-5">
-            <a href="#" onClick={(e) => { e.preventDefault(); alert('Términos del Servicio Filatélico: Todas las piezas están sujetas a peritaje y disponibilidad en bóveda.'); }} className="hover:text-white transition-colors">
+            <a href="#" onClick={(e) => { e.preventDefault(); alert('Términos del Servicio Filatélico: La adquisición de piezas está sujeta a disponibilidad.'); }} className="hover:text-white transition-colors">
               Términos del Servicio
             </a>
             <span className="text-slate-600">•</span>

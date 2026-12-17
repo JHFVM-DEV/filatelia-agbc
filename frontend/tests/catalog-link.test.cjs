@@ -58,3 +58,18 @@ test('the linked product uses actual database ids, prices and availability inste
   assert.equal(stamp.perforation, '');
   assert.equal(stamp.printing_technique, '');
 });
+
+ test('compound face values match the denominations printed on all nine pieces', () => {
+  const groups = [
+    [['50-anos-abolicion-pongueaje-mita-1995', '50-anos-abolicion-pongueaje-mitaje-1995-190'], 'Bs 4.80'],
+    [['bodas-de-oro-cefilco-cochabamba-2007', 'cefilco-homenaje-cfc-cochabamba-2007'], 'Bs 9.50'],
+    [['camara-nacional-industrias-75-anos-2007', 'camara-nacional-industrias-75-anos-2007-9bs'], 'Bs 21.00'],
+    [['navidad-arte-sacro-triptico-2007', 'navidad-arte-sacro-epifania-2007', 'navidad-arte-sacro-sagrada-familia-2007'], 'Bs 14.00'],
+  ];
+  for (const [slugs, total] of groups) for (const slug of slugs) {
+    const piece = mapCatalogProduct({ id: 1, name: slug, slug, price: 4, year: 2007, face_value: 'Bs 1.00' });
+    assert.ok(piece.face_value.startsWith(total), slug);
+    assert.equal(piece.price, 4);
+  }
+  assert.equal(mapCatalogProduct({ id: 1, name: 'Otra Navidad', slug: 'navidad-otra-2007', price: 7, year: 2007, face_value: 'Bs 7.00' }).face_value, 'Bs 7.00');
+ });

@@ -24,10 +24,6 @@ const CollectorOrdersModal = dynamic(
   () => import('@/components/CollectorOrdersModal').then((m) => m.CollectorOrdersModal),
   { ssr: false }
 );
-const CertificateModal = dynamic(
-  () => import('@/components/CertificateModal').then((m) => m.CertificateModal),
-  { ssr: false }
-);
 const UnifiedLoginModal = dynamic(
   () => import('@/components/UnifiedLoginModal').then((m) => m.UnifiedLoginModal),
   { ssr: false }
@@ -54,7 +50,6 @@ const ShellContent: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     isWishlistOpen,
     isCheckoutOpen,
     isOrdersOpen,
-    selectedCertificateOrder,
     isLoginModalOpen,
     isEmailVerificationOpen,
     emailVerificationReason,
@@ -68,8 +63,6 @@ const ShellContent: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     closeCheckout,
     openOrders,
     closeOrders,
-    openCertificate,
-    closeCertificate,
     isProfileOpen,
     openProfileModal,
     closeProfileModal,
@@ -152,20 +145,12 @@ const ShellContent: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         items={cart}
         onOrderSuccess={clearCart}
         currentUser={currentUser}
-        onViewCertificate={openCertificate}
       />
 
       <CollectorOrdersModal
         isOpen={isOrdersOpen}
         onClose={closeOrders}
         currentUser={currentUser}
-        onViewCertificate={openCertificate}
-      />
-
-      <CertificateModal
-        isOpen={!!selectedCertificateOrder}
-        onClose={closeCertificate}
-        order={selectedCertificateOrder}
       />
 
       <UnifiedLoginModal

@@ -66,7 +66,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                 </div>
                 <h4 className="text-base font-bold text-[#102542]">No tiene piezas en seguimiento</h4>
                 <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-                  Explore el catálogo y marque los ejemplares de su interés con el ícono de custodia para monitorear su disponibilidad.
+                  Explore la colección filatélica y marque los ejemplares de su interés con el ícono de custodia para monitorear su disponibilidad.
                 </p>
               </div>
             ) : (

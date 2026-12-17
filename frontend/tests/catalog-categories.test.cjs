@@ -14,6 +14,7 @@ function renderCategories(categories, initialCategory) {
   const originalRequire = mod.require.bind(mod);
   mod.require = name => {
     if (name === '@/hooks/useCatalogCategories') return { useCatalogCategories: () => ({ categories, loaded: true, error: null }) };
+    if (name === '@/lib/category-cover') return { categoryCover: () => undefined };
     if (name === './PurchaseBanner') return { PurchaseBanner: () => null, canPurchase: () => true };
     if (name === 'next/image') return { __esModule: true, default: () => null };
     return originalRequire(name);

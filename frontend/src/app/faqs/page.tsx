@@ -3,7 +3,7 @@ import { FAQSection } from '@/components/FAQSection';
 
 export const metadata: Metadata = {
   title: 'Preguntas Frecuentes — Filatelia Bolivia',
-  description: 'Respuestas a dudas frecuentes sobre autenticidad de goma, modalidades de pago (QR bancario, tarjetas), embalaje blindado, tasación de colecciones y garantías.',
+  description: 'Respuestas a dudas frecuentes sobre estado de conservación, modalidades de pago (QR bancario, tarjetas), disponibilidad, emisiones y pedidos.',
 };
 
 export default function FAQsPage() {

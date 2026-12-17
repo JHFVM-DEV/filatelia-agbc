@@ -13,7 +13,6 @@ interface CheckoutModalProps {
   items: CartItem[];
   onOrderSuccess: () => void;
   currentUser?: any;
-  onViewCertificate?: (order: any) => void;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -22,7 +21,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   items,
   onOrderSuccess,
   currentUser,
-  onViewCertificate,
 }) => {
   const { isEmailVerified, openEmailVerificationModal } = useStore();
 
@@ -83,7 +81,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       // Try to send to Laravel backend API
       const res = await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           ...(token ? { 'Authorization': `Bearer ${token}` } : {})
         },
@@ -146,7 +144,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#102542]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-in fade-in">
       <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#E2DDD5] overflow-hidden">
-        
+
         {checkoutError && <p role="alert" className="bg-red-50 p-4 text-sm text-red-800">{checkoutError}</p>}
         {/* Header */}
         <div className="bg-[#102542] px-6 py-4 text-white flex items-center justify-between border-b border-[#2C63AC]">
@@ -154,7 +152,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <ShieldCheck className="w-5 h-5 text-[#FECC36]" />
             <h3 className="font-bold text-base">Despacho de Bóveda & Protocolo de Seguridad</h3>
           </div>
-          <button 
+          <button
             onClick={onClose}
             className="p-1.5 text-slate-300 hover:text-white rounded-lg transition"
           >
@@ -177,7 +175,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 ¡Orden Filatélica Registrada!
               </h3>
               <p className="text-xs text-slate-500 mt-2 max-w-md mx-auto">
-                Su pedido ha sido asignado al personal de bóveda para el peritaje físico, envoltura en papel glassine libre de ácido y custodia con precinto de seguridad.
+                Su pedido ha sido asignado al personal de bóveda para el preparación y despacho del pedido.
               </p>
             </div>
 
@@ -205,17 +203,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              {onViewCertificate && confirmedOrder.rawOrder && (
-                <button
-                  type="button"
-                  onClick={() => onViewCertificate(confirmedOrder.rawOrder)}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#102542] hover:bg-[#2C63AC] text-[#FECC36] font-bold text-xs sm:text-sm shadow-md transition"
-                  title="Ver e imprimir certificado notarial"
-                >
-                  <Award className="w-4 h-4 text-amber-400" />
-                  <span>Ver / Imprimir Certificado de Bóveda</span>
-                </button>
-              )}
+
 
               <button
                 type="button"
@@ -267,7 +255,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   </span>
                 )}
               </div>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre Completo o Razón Social</label>
@@ -352,13 +340,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label className={`p-3 rounded-xl border flex flex-col items-center text-center cursor-pointer transition ${formData.paymentMethod === 'QR_TRANSFER' ? 'border-[#102542] bg-[#FAF8F0] shadow-sm ring-2 ring-[#102542]/10' : 'border-[#E2DDD5]'}`}>
-                  <input 
-                    type="radio" 
-                    name="payment" 
-                    value="QR_TRANSFER" 
-                    checked={formData.paymentMethod === 'QR_TRANSFER'} 
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="QR_TRANSFER"
+                    checked={formData.paymentMethod === 'QR_TRANSFER'}
                     onChange={() => setFormData({ ...formData, paymentMethod: 'QR_TRANSFER' })}
-                    className="sr-only" 
+                    className="sr-only"
                   />
                   <QrCode className="w-5 h-5 text-[#102542] mb-1" />
                   <span className="text-xs font-bold text-[#102542]">QR Simple / Banco</span>
@@ -366,13 +354,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </label>
 
                 <label className={`p-3 rounded-xl border flex flex-col items-center text-center cursor-pointer transition ${formData.paymentMethod === 'CREDIT_CARD' ? 'border-[#102542] bg-[#FAF8F0] shadow-sm ring-2 ring-[#102542]/10' : 'border-[#E2DDD5]'}`}>
-                  <input 
-                    type="radio" 
-                    name="payment" 
-                    value="CREDIT_CARD" 
-                    checked={formData.paymentMethod === 'CREDIT_CARD'} 
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="CREDIT_CARD"
+                    checked={formData.paymentMethod === 'CREDIT_CARD'}
                     onChange={() => setFormData({ ...formData, paymentMethod: 'CREDIT_CARD' })}
-                    className="sr-only" 
+                    className="sr-only"
                   />
                   <CreditCard className="w-5 h-5 text-[#102542] mb-1" />
                   <span className="text-xs font-bold text-[#102542]">Tarjeta Visa/Master</span>
@@ -380,13 +368,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </label>
 
                 <label className={`p-3 rounded-xl border flex flex-col items-center text-center cursor-pointer transition ${formData.paymentMethod === 'VAULT_PICKUP' ? 'border-[#102542] bg-[#FAF8F0] shadow-sm ring-2 ring-[#102542]/10' : 'border-[#E2DDD5]'}`}>
-                  <input 
-                    type="radio" 
-                    name="payment" 
-                    value="VAULT_PICKUP" 
-                    checked={formData.paymentMethod === 'VAULT_PICKUP'} 
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="VAULT_PICKUP"
+                    checked={formData.paymentMethod === 'VAULT_PICKUP'}
                     onChange={() => setFormData({ ...formData, paymentMethod: 'VAULT_PICKUP' })}
-                    className="sr-only" 
+                    className="sr-only"
                   />
                   <Building2 className="w-5 h-5 text-[#102542] mb-1" />
                   <span className="text-xs font-bold text-[#102542]">Retiro en Bóveda</span>

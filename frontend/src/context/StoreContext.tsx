@@ -17,7 +17,6 @@ interface StoreContextType {
   isLoginModalOpen: boolean;
   isWishlistOpen: boolean;
   isOrdersOpen: boolean;
-  selectedCertificateOrder: any | null;
   addToCart: (stamp: StampItem) => void;
   updateQuantity: (stampId: number, delta: number) => void;
   removeItem: (stampId: number) => void;
@@ -36,8 +35,6 @@ interface StoreContextType {
   closeWishlist: () => void;
   openOrders: () => void;
   closeOrders: () => void;
-  openCertificate: (order: any) => void;
-  closeCertificate: () => void;
   isProfileOpen: boolean;
   openProfileModal: () => void;
   closeProfileModal: () => void;
@@ -75,7 +72,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const [isEmailVerificationOpen, setIsEmailVerificationOpen] = useState(false);
   const [emailVerificationReason, setEmailVerificationReason] = useState<'wishlist' | 'checkout' | 'general' | null>('general');
   const [pendingWishlistStampId, setPendingWishlistStampId] = useState<number | null>(null);
-  const [selectedCertificateOrder, setSelectedCertificateOrder] = useState<any | null>(null);
 
   const openTracking = (code?: string | null) => {
     setTrackingInitialCode(code || null);
@@ -376,7 +372,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         isLoginModalOpen,
         isWishlistOpen,
         isOrdersOpen,
-        selectedCertificateOrder,
         isEmailVerificationOpen,
         emailVerificationReason,
         pendingWishlistStampId,
@@ -419,8 +414,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         trackingInitialCode,
         openTracking,
         closeTracking,
-        openCertificate: (order: any) => setSelectedCertificateOrder(order),
-        closeCertificate: () => setSelectedCertificateOrder(null),
         setCurrentUser,
         logout,
         clearCart,

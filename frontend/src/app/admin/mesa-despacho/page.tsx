@@ -269,7 +269,7 @@ export default function AdminMesaDespachoPage() {
                         }`}
                       >
                         <ShieldCheck className="w-3 h-3" />
-                        <span>{isPacked ? 'Empaque Glassine Listo' : 'En Preparación'}</span>
+                        <span>{isPacked ? 'Preparación del pedido Listo' : 'En Preparación'}</span>
                       </span>
                     </div>
 

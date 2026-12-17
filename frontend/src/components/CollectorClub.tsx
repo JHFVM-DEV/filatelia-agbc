@@ -47,7 +47,7 @@ export const CollectorClub: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#102542] shrink-0" />
-                  <span>Catálogo Anual en PDF Oficial</span>
+                  <span>Colección Filatélica Anual en PDF Oficial</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#102542] shrink-0" />

@@ -398,10 +398,10 @@ export const ClientProfileModal: React.FC<ClientProfileModalProps> = ({
               <div className="p-4 rounded-2xl bg-[#102542]/[0.03] border border-[#102542]/10 text-xs space-y-2">
                 <div className="flex items-center gap-2 font-bold text-[#102542]">
                   <Award className="w-4 h-4 text-[#8A6800]" />
-                  <span>Protocolo de Custodia Notarial</span>
+                  <span>Información de su colección</span>
                 </div>
                 <p className="text-[#5A554E] leading-relaxed text-[11px]">
-                  Su cuenta está autorizada para la adquisición de piezas postales bajo protocolo de conservación pericial y embalaje en papel glassine neutro de <strong>Correos de Bolivia</strong>.
+                  Su cuenta está autorizada para la adquisición de piezas postales emitidas por de <strong>Correos de Bolivia</strong>.
                 </p>
               </div>
 

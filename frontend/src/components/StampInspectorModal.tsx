@@ -165,18 +165,18 @@ export const StampInspectorModal: React.FC<StampInspectorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#102542]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-6xl bg-[#FAF8F0] rounded-3xl shadow-2xl border-2 border-[#E5DFC8] overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-[1800px] 2xl:w-[94vw] bg-[#FAF8F0] rounded-3xl shadow-2xl border-2 border-[#E5DFC8] overflow-hidden flex flex-col max-h-[94dvh]">
         
         {/* Modal Header */}
-        <div className="bg-[#102542] px-6 py-4 text-white flex items-center justify-between border-b border-[#2C63AC]">
-          <div className="flex items-center gap-3">
+        <div className="bg-[#102542] px-4 sm:px-6 py-4 shrink-0 text-white flex items-center justify-between border-b border-[#2C63AC]">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="p-2 rounded-lg bg-white/10 text-amber-200">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[10px] font-medium tracking-widest text-amber-200 uppercase">
-                  Laboratorio de Autenticidad & Peritaje Óptico 10x
+                  Examen de la pieza · Lupa digital
                 </span>
                 <span className="bg-white/10 text-slate-200 text-[10px] font-medium px-2.5 py-0.5 rounded-full">
                   {stamp.category_name}
@@ -198,10 +198,10 @@ export const StampInspectorModal: React.FC<StampInspectorModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="overflow-y-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 custom-scrollbar">
+        <div className="min-h-0 overflow-y-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 custom-scrollbar">
           
           {/* Left Visual Inspection Column (Spacious & Adaptive) */}
-          <div className="lg:col-span-7 flex flex-col items-center space-y-4">
+          <div className="lg:col-span-7 min-w-0 flex flex-col items-center space-y-4">
             
             {/* Controles de Vista y Aumento */}
             <div className="w-full flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-2xl border border-[#E2DDD5] shadow-xs text-xs">
@@ -274,7 +274,7 @@ export const StampInspectorModal: React.FC<StampInspectorModalProps> = ({
             {/* Escenario de Inspección Filatélica (Adaptive Passepartout) */}
             <div 
               ref={stageRef}
-              className={`relative w-full h-[360px] sm:h-[440px] md:h-[480px] bg-[#FAF8F0] rounded-3xl border-2 border-[#E5DFC8] shadow-inner p-4 sm:p-6 flex items-center justify-center overflow-hidden select-none ${
+              className={`relative w-full h-[360px] sm:h-[440px] md:h-[480px] 2xl:h-[min(65dvh,800px)] bg-[#FAF8F0] rounded-3xl border-2 border-[#E5DFC8] shadow-inner p-4 sm:p-6 flex items-center justify-center overflow-hidden select-none ${
                 isFullZoomMode ? 'overflow-auto cursor-grab active:cursor-grabbing' : 'cursor-crosshair'
               }`}
               onMouseMove={handleMouseMove}
@@ -303,7 +303,7 @@ export const StampInspectorModal: React.FC<StampInspectorModalProps> = ({
                   ref={imgRef}
                   src={currentImage}
                   alt={stamp.name}
-                  className="max-w-full max-h-[300px] sm:max-h-[380px] md:max-h-[420px] w-auto h-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)]"
+                  className="max-w-full max-h-[300px] sm:max-h-[380px] md:max-h-[420px] 2xl:max-h-[calc(65dvh-5rem)] w-auto h-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)]"
                   style={{
                     imageRendering: 'auto',
                   }}
@@ -339,29 +339,29 @@ export const StampInspectorModal: React.FC<StampInspectorModalProps> = ({
               )}
 
               {/* Tooltip de Guía Inferior */}
-              <div className="absolute bottom-3 left-3 bg-[#102542]/90 text-[11px] text-slate-200 px-3 py-1.5 rounded-full backdrop-blur-sm flex items-center gap-2 shadow-md">
+              <div className="absolute bottom-3 left-3 right-3 sm:right-auto bg-[#102542]/90 text-[11px] text-slate-200 px-3 py-1.5 rounded-full backdrop-blur-sm flex items-center gap-2 shadow-md">
                 <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
                 <span>
-                  Desplace el cursor sobre el sello para peritaje con lupa {zoomLevel}x o pulse <strong>100% HD</strong> para pantalla completa
+                  Desplace el cursor sobre el sello para examinar con lupa {zoomLevel}x o pulse <strong>100% HD</strong> para pantalla completa
                 </span>
               </div>
             </div>
 
-            {/* Certificación y Protocolo de Bóveda */}
+            {/* Estado de conservación */}
             <div className="w-full bg-white p-3.5 rounded-2xl border border-[#E2DDD5] flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-emerald-800 font-semibold">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Autenticidad Verificada: {stamp.condition_label}</span>
+                <span>Estado descrito: {stamp.condition_label}</span>
               </div>
               <div className="flex items-center gap-2 text-slate-500 font-medium text-[11px]">
-                <span>Custodia Oficial: <strong>Bóveda N° 08-LPZ</strong></span>
+                <span>Emisión: <strong>{stamp.year}</strong></span>
               </div>
             </div>
 
           </div>
 
           {/* Right Technical Dossier Column */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+          <div className="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-5">
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-semibold">

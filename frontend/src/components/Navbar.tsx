@@ -144,10 +144,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'Inicio', href: '/' },
-    { label: 'Catálogo', href: '/catalogo' },
+    { label: 'Colección Filatélica', href: '/catalogo' },
     { label: 'Historia', href: '/historia' },
     { label: 'Guía', href: '/guia' },
-    { label: 'Certificación', href: '/certificacion' },
     { label: 'Preguntas', href: '/faqs' },
   ];
 
@@ -344,7 +343,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     Bóveda & Dirección Postal
                                   </span>
                                   <span className="text-[11px] text-slate-300">
-                                    Dashboard ejecutivo, pedidos & catálogo
+                                    Dashboard ejecutivo, pedidos & colección filatélica
                                   </span>
                                 </div>
                               </div>
@@ -485,7 +484,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                   )}
                                 </span>
                                 <span className="text-[11px] text-slate-400">
-                                  Revisar orden y peritaje de piezas
+                                  Revisar orden y piezas
                                 </span>
                               </div>
                             </div>

@@ -67,7 +67,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="text-center py-16">
                 <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <h4 className="text-base font-bold text-[#102542]">Su bóveda de compra está vacía</h4>
-                <p className="text-xs text-slate-500 mt-1">Explore el catálogo para añadir piezas oficiales o accesorios de preservación.</p>
+                <p className="text-xs text-slate-500 mt-1">Explore la colección filatélica para añadir piezas oficiales o accesorios de preservación.</p>
               </div>
             ) : (
               items.map(({ stamp, quantity }) => (
@@ -140,7 +140,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
                 <div className="flex justify-between text-emerald-700">
                   <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Embalaje Rígido Glassine:
+                    <ShieldCheck className="w-3.5 h-3.5" /> Preparación del pedido:
                   </span>
                   <span className="font-bold">Cortesía Oficial</span>
                 </div>

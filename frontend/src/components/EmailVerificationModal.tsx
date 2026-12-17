@@ -194,7 +194,7 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
   const getReasonDescription = () => {
     switch (reason) {
       case 'checkout':
-        return 'Por normativas de custodia patrimonial y despacho postal seguro, debe verificar su correo para emitir certificados oficiales y procesar su orden.';
+        return 'Por normativas de custodia patrimonial y despacho postal seguro, debe verificar su correo para procesar su orden.';
       case 'wishlist':
         return 'Para guardar piezas en su lista de favoritos y sincronizar su bóveda personal, confirme la titularidad de su correo institucional.';
       default:

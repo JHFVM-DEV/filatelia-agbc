@@ -44,7 +44,7 @@ export const RoleAccessModal: React.FC<RoleAccessModalProps> = ({
       name: 'Encargado de Productos y Almacén',
       icon: Package,
       badgeColor: 'bg-blue-100 text-blue-900 border-blue-300',
-      description: 'Gestión y curaduría del catálogo filatélico oficial, custodia física de existencias en bóvedas departamentales, asignación de precintos y despacho postal.',
+      description: 'Gestión y curaduría dla colección filatélica filatélico oficial, custodia física de existencias en bóvedas departamentales, asignación de precintos y despacho postal.',
       credentials: {
         email: 'almacen@filatelia.bo',
         pass: 'Almacen12345!',
@@ -57,7 +57,7 @@ export const RoleAccessModal: React.FC<RoleAccessModalProps> = ({
       name: 'Cliente (Coleccionista Numismático)',
       icon: User,
       badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-      description: 'Navegación del catálogo de alta gama, visor con lupa de aumentos 10x, lista de deseos y adquisición con pasarela segura.',
+      description: 'Navegación dla colección filatélica de alta gama, visor con lupa de aumentos 10x, lista de deseos y adquisición con pasarela segura.',
       credentials: {
         email: 'coleccionista@filatelia.bo',
         pass: 'Cliente12345!',

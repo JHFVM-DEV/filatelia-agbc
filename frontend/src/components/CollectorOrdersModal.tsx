@@ -3,16 +3,16 @@ import { API_BASE_URL } from '@/config/api';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { 
-  X, 
-  ScrollText, 
-  Award, 
-  ShieldCheck, 
-  Package, 
-  TrendingUp, 
-  Layers, 
-  CheckCircle2, 
-  ArrowRight, 
+import {
+  X,
+  ScrollText,
+  Award,
+  ShieldCheck,
+  Package,
+  TrendingUp,
+  Layers,
+  CheckCircle2,
+  ArrowRight,
   Loader2,
   Sparkles,
   DollarSign,
@@ -30,14 +30,12 @@ interface CollectorOrdersModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentUser: any;
-  onViewCertificate: (order: any) => void;
 }
 
 export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
   isOpen,
   onClose,
   currentUser,
-  onViewCertificate,
 }) => {
   const { openTracking } = useStore();
   const [activeTab, setActiveTab] = useState<'portfolio' | 'orders' | 'tracking'>('portfolio');
@@ -61,7 +59,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
 
       try {
         const token = typeof window !== 'undefined' ? localStorage.getItem('filatelia_token') : null;
-        
+
         if (token) {
           const res = await fetch(`${API_BASE_URL}/api/profile`, {
             headers: {
@@ -124,7 +122,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
   const portfolioStats = useMemo(() => {
     const totalBOB = orders.reduce((sum, ord) => sum + Number(ord.total_amount || 0), 0);
     const totalUSD = totalBOB / 6.96; // Paridad oficial de referencia
-    
+
     let totalPieces = 0;
     const categoryCount: { [key: string]: number } = {
       'Sellos y Series': 0,
@@ -176,7 +174,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
         return (
           <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
             <Package className="w-3 h-3 text-amber-700" />
-            Empacado en Glassine
+            Pedido preparado
           </span>
         );
       case 'SHIPPED':
@@ -204,14 +202,14 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
   };
 
   return (
-    <div 
+    <div
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       className="fixed inset-0 z-50 overflow-y-auto bg-[#102542]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in print:hidden"
     >
       <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-[#E2DDD5] overflow-hidden flex flex-col max-h-[92vh]">
-        
+
         {/* Luxury Header */}
         <div className="bg-[#102542] px-6 py-5 text-white flex items-center justify-between border-b border-[#2C63AC]">
           <div className="flex items-center gap-3">
@@ -228,11 +226,11 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                 </span>
               </div>
               <p className="text-xs text-amber-200/80">
-                Valor patrimonial, métricas de apreciación y certificaciones oficiales
+                Su colección y el historial de adquisiciones
               </p>
             </div>
           </div>
-          <button 
+          <button
             onClick={onClose}
             className="p-2 text-slate-300 hover:text-white rounded-xl hover:bg-white/10 transition cursor-pointer"
             title="Cerrar ventana"
@@ -297,10 +295,10 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
           ) : activeTab === 'portfolio' ? (
             /* TAB 1: PORTAFOLIO DE INVERSIÓN */
             <div className="space-y-6">
-              
+
               {/* 4 KPIs de Inversión */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                
+
                 {/* KPI 1: Valor en BOB */}
                 <div className="bg-white p-5 rounded-2xl border border-[#E2DDD5] shadow-sm flex flex-col justify-between">
                   <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
@@ -364,7 +362,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                       <span className="text-xs font-bold text-slate-500 ml-1">est.</span>
                     </div>
                     <span className="text-[11px] text-slate-500 mt-0.5 block">
-                      Catálogos Scott / Yvert
+                      Colección Filatélicas Scott / Yvert
                     </span>
                   </div>
                 </div>
@@ -414,7 +412,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                     <span>Fe Pública y Registro Ministerial</span>
                   </div>
                   <h5 className="font-extrabold text-base text-white">
-                    Custodia Notarial y Resguardo Climático
+                    Historial de adquisiciones
                   </h5>
                   <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
                     Todas las piezas que integran su portafolio cuentan con folio individual criptográfico verificado por Correos de Bolivia bajo estándares UPU.
@@ -425,7 +423,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                   onClick={() => setActiveTab('orders')}
                   className="gold-button px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shadow shrink-0 cursor-pointer"
                 >
-                  <span>Ver Actas Notariales</span>
+                  <span>Ver pedidos</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1 inline" />
                 </button>
               </div>
@@ -440,14 +438,14 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                     Inicie la Construcción de su Bóveda Filatélica
                   </h4>
                   <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                    Al adquirir sus primeros ejemplares oficiales o piezas del Bicentenario, su portafolio se valorizará en tiempo real con actas notariales individuales.
+                    Al adquirir sus primeros ejemplares oficiales o piezas del Bicentenario, su portafolio se valorizará en tiempo real con registros de compra.
                   </p>
                   <Link
                     href="/catalogo"
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102542] hover:bg-[#2C63AC] text-amber-200 text-xs font-semibold transition shadow-sm"
                   >
-                    <span>Explorar Catálogo de Inversión</span>
+                    <span>Explorar Colección Filatélica de Inversión</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -455,7 +453,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
 
             </div>
           ) : activeTab === 'orders' ? (
-            /* TAB 2: HISTORIAL DE ADQUISICIONES & ACTAS NOTARIALES */
+            /* TAB 2: HISTORIAL DE ADQUISICIONES & REGISTROS DE PEDIDOS */
             <div className="space-y-4">
               {orders.length === 0 ? (
                 <div className="py-16 text-center space-y-3 bg-white rounded-2xl border border-[#E2DDD5] p-8">
@@ -464,27 +462,27 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                   </div>
                   <h4 className="text-base font-bold text-[#102542]">No tiene adquisiciones registradas</h4>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Cuando adquiera ejemplares a través de la plataforma oficial, sus comprobantes y actas notariales de autenticidad quedarán archivadas aquí permanentemente.
+                    Cuando adquiera ejemplares a través de la plataforma oficial, sus comprobantes de compra quedarán archivadas aquí permanentemente.
                   </p>
                   <Link
                     href="/catalogo"
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102542] text-amber-200 text-xs font-semibold transition shadow-sm mt-2"
                   >
-                    <span>Ir al Catálogo</span>
+                    <span>Ir al Colección Filatélica</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ) : (
                 orders.map((order: any, idx: number) => {
-                  const orderDate = order.created_at 
+                  const orderDate = order.created_at
                     ? new Date(order.created_at).toLocaleDateString('es-BO', { year: 'numeric', month: 'short', day: 'numeric' })
                     : 'Reciente';
                   const items = order.items || [];
                   const totalAmount = Number(order.total_amount || 0);
 
                   return (
-                    <div 
+                    <div
                       key={order.id || idx}
                       className="bg-white rounded-2xl border border-[#E2DDD5] p-5 shadow-sm hover:border-[#102542]/40 transition space-y-4"
                     >
@@ -582,7 +580,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                             }`}>
                               {['GLASSINE_PACKED', 'SHIPPED', 'IN_TRANSIT', 'DELIVERED'].includes(order.status) ? '✓' : '2'}
                             </span>
-                            <span className="text-[10px] font-bold text-[#102542]">Empaque Glassine</span>
+                            <span className="text-[10px] font-bold text-[#102542]">Preparación del pedido</span>
                             <span className="text-[9px] text-slate-400 hidden sm:inline">Libre de Ácido</span>
                           </div>
 
@@ -638,7 +636,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                         </span>
                         <div className="space-y-1.5">
                           {items.map((item: any, itemIdx: number) => (
-                            <div 
+                            <div
                               key={itemIdx}
                               className="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-[#FAF8F0] border border-[#E2DDD5]/70"
                             >
@@ -666,14 +664,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => onViewCertificate(order)}
-                            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102542] hover:bg-[#2C63AC] text-amber-200 font-semibold text-xs shadow-sm transition cursor-pointer"
-                            title="Ver e imprimir acta notarial de autenticidad"
-                          >
-                            <Award className="w-4 h-4 text-amber-300" />
-                            <span>Ver Certificado Notarial</span>
-                          </button>
+
                         </div>
                       </div>
 
@@ -697,7 +688,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                         Trazabilidad Oficial de Envíos — Correos de Bolivia
                       </h4>
                       <p className="text-xs text-[#102542]/85 font-medium">
-                        Consulte los hitos notariales, despacho y recepción de sus piezas filatélicas
+                        Consulte los estados del pedido, despacho y recepción de sus piezas filatélicas
                       </p>
                     </div>
                   </div>
@@ -747,7 +738,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102542] text-amber-200 text-xs font-semibold transition shadow-sm mt-2"
                   >
-                    <span>Explorar Catálogo</span>
+                    <span>Explorar Colección Filatélica</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -755,7 +746,7 @@ export const CollectorOrdersModal: React.FC<CollectorOrdersModalProps> = ({
                 <div className="space-y-3">
                   {orders.map((order: any, idx: number) => {
                     const tracking = order.tracking_code || 'En proceso';
-                    const orderDate = order.created_at 
+                    const orderDate = order.created_at
                       ? new Date(order.created_at).toLocaleDateString('es-BO', { year: 'numeric', month: 'short', day: 'numeric' })
                       : 'Reciente';
 

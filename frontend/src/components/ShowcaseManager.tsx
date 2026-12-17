@@ -268,7 +268,7 @@ export const ShowcaseManager: React.FC = () => {
     setTimeout(() => setCopiedUrl(false), 2000);
   };
 
-  // Filtrar catálogo general
+  // Filtrar colección filatélica general
   const filteredCatalog = useMemo(() => {
     return allProducts.filter((prod) => {
       const matchesSearch =
@@ -436,7 +436,7 @@ export const ShowcaseManager: React.FC = () => {
             <div className="bg-white rounded-2xl p-12 text-center border-2 border-dashed border-slate-300">
               <AlertCircle className="w-10 h-10 text-slate-400 mx-auto mb-2" />
               <p className="text-sm font-bold text-slate-700">No hay estampas asignadas a la vitrina</p>
-              <p className="text-xs text-slate-500 mt-1">Seleccione estampas en el catálogo inferior para agregarlas al portal.</p>
+              <p className="text-xs text-slate-500 mt-1">Seleccione estampas en la colección filatélica inferior para agregarlas al portal.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -637,14 +637,14 @@ export const ShowcaseManager: React.FC = () => {
         )}
       </div>
 
-      {/* 4. Selector de Sellos del Catálogo Completo */}
+      {/* 4. Selector de Sellos del Colección Filatélica Completo */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2DDD5] shadow-sm space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E2DDD5]">
           <div>
             <div className="flex items-center gap-2">
               <Layers className="w-5 h-5 text-[#102542]" />
               <h3 className="text-lg font-black text-[#102542]">
-                Catálogo de Piezas Disponibles ({filteredCatalog.length} Piezas)
+                Colección Filatélica de Piezas Disponibles ({filteredCatalog.length} Piezas)
               </h3>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -680,7 +680,7 @@ export const ShowcaseManager: React.FC = () => {
           </div>
         </div>
 
-        {/* Grid de Piezas del Catálogo */}
+        {/* Grid de Piezas del Colección Filatélica */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filteredCatalog.map((prod) => {
             const inShowcase = showcaseItems.some((item) => item.id === prod.id);

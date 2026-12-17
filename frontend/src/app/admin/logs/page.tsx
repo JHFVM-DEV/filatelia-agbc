@@ -1088,7 +1088,7 @@ export default function AdminLogsPage() {
                     Ejecutar Revalorización Oficial de Cotización
                   </h2>
                   <p className="text-xs text-slate-400">
-                    Ajuste patrimonial conforme a catálogos numismáticos y peritaje
+                    Ajuste de información de la colección
                   </p>
                 </div>
               </div>
@@ -1213,7 +1213,7 @@ export default function AdminLogsPage() {
                     <option value="Apreciación por Rareza y Escasez en Mercado Numismático">
                       Apreciación por Rareza y Escasez
                     </option>
-                    <option value="Dictamen Físico de Peritaje y Estado de Conservación MNH">
+                    <option value="Registro de Estado de Conservación MNH">
                       Dictamen Físico de Conservación MNH
                     </option>
                     <option value="Revalorización Conmemorativa Bicentenario de Bolivia">
@@ -1243,7 +1243,7 @@ export default function AdminLogsPage() {
               {/* Notes */}
               <div>
                 <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
-                  Notas de Peritaje & Observaciones (Opcional):
+                  Notas de la pieza y observaciones (Opcional):
                 </label>
                 <textarea
                   rows={2}

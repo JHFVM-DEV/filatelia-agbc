@@ -307,7 +307,7 @@ export default function AdminDashboardPage() {
                   Evolución Histórica de Recaudación (Últimos 6 Meses)
                 </h2>
                 <p className="text-[11px] text-slate-400">
-                  Ingresos certificados por adquisición de estampillas y material postal
+                  Ingresos registrados por adquisición de estampillas y material postal
                 </p>
               </div>
               <span className="text-xs font-medium text-amber-200/80">Expresado en Bs.</span>
@@ -350,7 +350,7 @@ export default function AdminDashboardPage() {
                   Órdenes Recientes de Coleccionistas
                 </h2>
                 <p className="text-[11px] text-slate-400">
-                  Últimos requerimientos ingresados a bóveda para certificación y entrega
+                  Últimos requerimientos ingresados a bóveda para preparación y entrega
                 </p>
               </div>
 

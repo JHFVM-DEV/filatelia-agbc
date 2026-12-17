@@ -21,6 +21,7 @@ import {
 import { Hero } from '@/components/Hero';
 import { INITIAL_STAMPS, StampItem } from '@/data/stamps';
 import { useStore } from '@/context/StoreContext';
+import { categoryCover } from '@/lib/category-cover';
 import { useCatalogCategories } from '@/hooks/useCatalogCategories';
 import { mapCatalogProduct } from '@/lib/catalog-product';
 
@@ -38,7 +39,7 @@ export default function Home() {
   const { addToCart } = useStore();
   const { categories, error: categoriesError } = useCatalogCategories();
 
-  // Sincronizar catálogo con API de Laravel si está disponible
+  // Sincronizar colección filatélica con API de Laravel si está disponible
   useEffect(() => {
     const fetchBackendProducts = async () => {
       try {
@@ -75,13 +76,13 @@ export default function Home() {
     {
       title: 'Goma Original y Estado MNH',
       badge: 'Grado Máximo de Conservación',
-      description: 'La capa adhesiva vegetal arábiga aplicada en el reverso durante la impresión. El estado MNH (Mint Never Hinged) certifica que la goma está 100% virgen, sin marcas de fijasellos ni charnelas procedentes de álbumes decimonónicos.',
+      description: 'La capa adhesiva vegetal arábiga aplicada en el reverso durante la impresión. El estado MNH (Mint Never Hinged) describe goma original sin huella de charnela, sin marcas de fijasellos ni charnelas procedentes de álbumes decimonónicos.',
       tip: 'La goma original intacta es el indicador supremo de valor patrimonial en la filatelia moderna.',
     },
     {
       title: 'Matasellos Conmemorativo',
       badge: 'Cancelación Histórica',
-      description: 'La estampación de tinta postal que anula el sello certificando su recorrido o conmemoración. En los Sobres de Primer Día (FDC), el matasellos se diseña con una ilustración alusiva exclusiva y se aplica únicamente en la fecha inaugural de la emisión.',
+      description: 'La estampación de tinta postal que anula el sello registrando su recorrido o conmemoración. En los Sobres de Primer Día (FDC), el matasellos se diseña con una ilustración alusiva exclusiva y se aplica únicamente en la fecha inaugural de la emisión.',
       tip: 'Un matasellos nítido y centrado convierte una carta ordinaria en un documento de valor museístico.',
     },
     {
@@ -92,13 +93,13 @@ export default function Home() {
     },
   ];
 
-  // La portada comparte las categorías administradas con los filtros del catálogo.
+  // La portada comparte las categorías administradas con los filtros de la colección filatélica.
   const featuredCollections = categories.map(category => ({
     id: category.id,
     title: category.name,
-    subtitle: `${category.products_count} piezas en el catálogo`,
+    subtitle: `${category.products_count} ${category.products_count === 1 ? 'pieza' : 'piezas'} en la colección`,
     description: category.description || 'Explore las piezas de esta categoría.',
-    image: normalizeImageUrl(category.image || stamps.find(stamp => stamp.category === category.slug)?.front_image || '/images/FILATELIA-1.png'),
+    image: normalizeImageUrl(categoryCover(category.slug, stamps) || category.image || '/images/FILATELIA-1.png'),
     tag: 'Categoría oficial',
     categorySlug: category.slug,
     badgeColor: 'bg-white/90 text-[#102542] border-white/10',
@@ -106,7 +107,7 @@ export default function Home() {
 
   return (
     <div className="animate-in fade-in duration-300">
-      
+
       {/* ========================================================================= */}
       {/* 1. HERO SHOWCASE CON CARRUSEL DESLIZANTE DE BÓVEDA                      */}
       {/* ========================================================================= */}
@@ -116,12 +117,63 @@ export default function Home() {
         onAddToCart={addToCart}
       />
 
+      {/* 4. GRANDES SERIES Y COLECCIONES TEMÁTICAS (CATÁLOGO EN PERSPECTIVA)      */}
+      {/* ========================================================================= */}
+      <section className="py-20 bg-[#FAF8F0] text-[#102542] border-b border-[#E2DDD5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold tracking-widest text-[#8A6800] uppercase inline-block mb-1">
+                Colecciones de Bolivia
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#102542] tracking-tight">
+                Series y Emisiones Emblemáticas
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Explore las principales temáticas filatélicas conservadas en nuestras bóvedas. Descubra arte, naturaleza e historia de Bolivia en emisiones para coleccionistas de todo el mundo. Consulte la disponibilidad de cada pieza.
+              </p>
+            </div>
+
+            <Link
+              href="/catalogo"
+              className="gold-button px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shrink-0 self-start md:self-end"
+            >
+              <span>Ver Colección Filatélica Completa</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {categoriesError && <p role="status" className="mb-4 text-sm text-red-700">{categoriesError}</p>}
+          {/* Categorías del administrador */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredCollections.map((col) => (
+              <Link key={col.id} href={`/catalogo?categoria=${encodeURIComponent(col.categorySlug)}`}
+                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E2DDD5] bg-white shadow-sm transition hover:border-[#8A6800] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#102542]">
+                <div className="relative h-40 bg-[#eee9dd] sm:h-48">
+                  <Image src={col.image} alt="" fill sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 400px" className="object-contain p-3" />
+                </div>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <span className="text-xs font-semibold text-[#806000]">{col.subtitle}</span>
+                  <h3 className="mt-1 text-lg font-bold leading-snug text-[#102542]">{col.title}</h3>
+                  <p className="mt-2 mb-4 text-sm leading-relaxed text-slate-600">{col.description}</p>
+                  <span className="mt-auto flex items-center justify-between border-t border-[#E2DDD5] pt-3 text-sm font-bold text-[#102542]">Explorar serie <ChevronRight aria-hidden="true" className="h-4 w-4" /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+
       {/* ========================================================================= */}
       {/* 2. ¿QUÉ ES LA FILATELIA? (EL UNIVERSO DEL COLECCIONISMO POSTAL)          */}
       {/* ========================================================================= */}
       <section className="py-20 bg-[#FFFDF0] text-[#102542] border-b border-[#E2DDD5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FECC36] text-[#102542] text-xs font-black tracking-wide mb-3 shadow-sm border border-[#E5B728]">
               <Sparkles className="w-3.5 h-3.5 text-[#102542]" />
@@ -137,7 +189,7 @@ export default function Home() {
 
           {/* 4 Pilares Culturales */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
+
             {/* Pilar 1 */}
             <div className="bg-white p-7 rounded-3xl border-2 border-[#FFE58C] hover:border-[#FECC36] shadow-sm hover:shadow-xl transition-all duration-300 group">
               <div className="w-12 h-12 rounded-2xl bg-[#FECC36] text-[#102542] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-xs">
@@ -183,10 +235,10 @@ export default function Home() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black text-[#102542] mb-2">
-                Patrimonio & Inversión
+                Coleccionar por series
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Los ejemplares con conservación MNH, series escasas y pliegos limitados son bienes coleccionables tangibles con valor de mercado documentado y revalorización constante en subastas.
+                Una serie reúne diseños de una misma emisión. Comparar sus motivos y valores faciales permite reconocer qué piezas faltan para completar un conjunto.
               </p>
             </div>
 
@@ -200,23 +252,23 @@ export default function Home() {
       {/* ========================================================================= */}
       <section className="py-20 bg-[#FFFDF2] text-[#102542] border-t-4 border-[#FECC36] border-b-2 border-[#E5B728] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#102542] text-[#FECC36] text-xs font-bold tracking-wide mb-3 shadow-md">
               <Microscope className="w-4 h-4 text-[#FECC36]" />
-              <span>Análisis Pericial & Educación Postal</span>
+              <span>Detalles y Educación Postal</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102542] tracking-tight">
               Anatomía de un Sello Postal
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#102542]/85 max-w-2xl mx-auto font-medium leading-relaxed">
-              Conozca cada detalle que compone una pieza filatélica y cómo los expertos periciales determinan su autenticidad y grado de conservación internacional.
+              Conozca los detalles de cada pieza filatélica y aprenda a distinguir sus características y estado de conservación.
             </p>
           </div>
 
           {/* Interactive Anatomy Browser */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/95 rounded-3xl p-6 sm:p-10 border-2 border-[#E5B728] shadow-2xl backdrop-blur-sm">
-            
+
             {/* Lista Interactiva de Componentes */}
             <div className="lg:col-span-5 space-y-2.5">
               {anatomyPoints.map((item, idx) => {
@@ -287,7 +339,7 @@ export default function Home() {
                   href="/catalogo"
                   className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#102542] hover:bg-[#FAF8F0] bg-white border border-[#E2DDD5] transition flex items-center gap-1.5 shadow-xs"
                 >
-                  <span>Ver Ejemplares en Catálogo</span>
+                  <span>Ver Ejemplares en Colección Filatélica</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#8A6800]" />
                 </Link>
               </div>
@@ -299,103 +351,11 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. GRANDES SERIES Y COLECCIONES TEMÁTICAS (CATÁLOGO EN PERSPECTIVA)      */}
-      {/* ========================================================================= */}
-      <section className="py-20 bg-[#FAF8F0] text-[#102542] border-b border-[#E2DDD5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold tracking-widest text-[#8A6800] uppercase inline-block mb-1">
-                Catálogo por Colecciones
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#102542] tracking-tight">
-                Series y Emisiones Emblemáticas
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600">
-                Explore las principales temáticas filatélicas conservadas en nuestras bóvedas. Cada sección cuenta con ejemplares certificados para adquisición inmediata.
-              </p>
-            </div>
-
-            <Link
-              href="/catalogo"
-              className="gold-button px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shrink-0 self-start md:self-end"
-            >
-              <span>Ver Catálogo Completo</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {categoriesError && <p role="status" className="mb-4 text-sm text-red-700">{categoriesError}</p>}
-          {/* Categorías del administrador */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredCollections.map((col) => (
-              <div 
-                key={col.id}
-                className="bg-white rounded-2xl border border-[#E2DDD5] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Vista Previa Fotográfica */}
-                  <div className="relative h-48 bg-[#102542] overflow-hidden">
-                    <Image
-                      src={col.image}
-                      alt={col.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102542] via-transparent to-transparent" />
-                    
-                    <div className="absolute top-3 left-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border backdrop-blur-sm ${col.badgeColor}`}>
-                        {col.tag}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Textos y Contexto */}
-                  <div className="p-6">
-                    <span className="text-[11px] font-semibold text-[#8A6800] block mb-1">
-                      {col.subtitle}
-                    </span>
-                    <h3 className="font-extrabold text-lg text-[#102542] group-hover:text-[#2C63AC] transition leading-snug">
-                      {col.title}
-                    </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">
-                      {col.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Footer de la tarjeta con enlace a la pestaña de catálogo */}
-                <div className="p-6 pt-0">
-                  <div className="pt-4 border-t border-[#E2DDD5] flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-500">
-                      Disponibilidad Oficial
-                    </span>
-                    <Link
-                      href={`/catalogo?categoria=${encodeURIComponent(col.categorySlug)}`}
-                      className="text-xs font-extrabold text-[#102542] hover:text-[#8A6800] flex items-center gap-1 transition"
-                    >
-                      <span>Explorar Serie</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
       {/* 5. CÓMO INICIAR TU COLECCIÓN (PASO A PASO DIDÁCTICO)                     */}
       {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF8F0] text-[#102542] border-b border-[#E2DDD5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-bold tracking-widest text-[#8A6800] uppercase inline-block mb-1">
               Guía para Nuevos y Experimentados Coleccionistas
@@ -409,7 +369,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
+
             {/* Paso 1 */}
             <div className="bg-white p-8 rounded-2xl border border-[#E2DDD5] shadow-md relative">
               <div className="text-4xl font-black text-[#FECC36]/40 absolute top-4 right-6">
@@ -454,7 +414,7 @@ export default function Home() {
                 3. Adquiere Piezas Oficiales
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Incorpore ejemplares con procedencia documentada y peritaje de goma MNH garantizado desde nuestro catálogo oficial con entrega en valija postal protegida.
+                Descubra emisiones de Bolivia y elija las piezas que cuentan la historia de su colección. Consulte su estado y disponibilidad en la ficha.
               </p>
             </div>
 

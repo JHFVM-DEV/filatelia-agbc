@@ -5,6 +5,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Search, ZoomIn, ShoppingBag, Heart, Sparkles, Filter } from 'lucide-react';
 import { StampItem } from '@/data/stamps';
+import { categoryCover } from '@/lib/category-cover';
 import { useCatalogCategories } from '@/hooks/useCatalogCategories';
 
 interface CatalogSectionProps {
@@ -14,6 +15,7 @@ interface CatalogSectionProps {
   onToggleWishlist: (stampId: number) => void;
   wishlist: number[];
   initialCategory?: string;
+  initialSection?: 'patrimonio' | 'disponibilidad';
 }
 
 interface CatalogCardProps {
@@ -215,10 +217,17 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   onToggleWishlist,
   wishlist,
   initialCategory,
+  initialSection = 'patrimonio',
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'all');
   const { categories, loaded: categoriesLoaded, error: categoriesError } = useCatalogCategories();
-  const categoryFilters = [{ slug: 'all', name: 'Todo el Catálogo' }, ...categories];
+  const localCategories = Array.from(new Map(stamps.map(stamp => [stamp.category, {
+    slug: stamp.category, name: stamp.category_name,
+  }])).values());
+  const categoryFilters = [
+    { slug: 'all', name: 'Todas las categorías' },
+    ...(categoriesLoaded ? categories : localCategories),
+  ];
   const effectiveCategory = categoriesLoaded && !categoryFilters.some(cat => cat.slug === selectedCategory)
     ? 'all' : selectedCategory;
   const selectCategory = (category: string) => {
@@ -227,33 +236,14 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCondition, setSelectedCondition] = useState<string>('all');
   const [selectedRarity, setSelectedRarity] = useState<string>('all');
+  const [section, setSection] = useState<string>(initialSection);
+  const [year, setYear] = useState('all');
   const [sortBy, setSortBy] = useState<string>('featured');
-
-  const headerRef = useRef<HTMLDivElement>(null);
-  const [headerVisible, setHeaderVisible] = useState(false);
-
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-      const timer = setTimeout(() => setHeaderVisible(true), 0);
-      return () => clearTimeout(timer);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHeaderVisible(entry.isIntersecting);
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   const filteredStamps = useMemo(() => {
     return stamps.filter((item) => {
+      if (section === 'disponibilidad' && !canPurchase(item)) return false;
+      if (year !== 'all' && item.year !== Number(year)) return false;
       // Category filter
       if (effectiveCategory !== 'all' && item.category !== effectiveCategory) {
         return false;
@@ -284,57 +274,51 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       if (sortBy === 'year_asc') return a.year - b.year;
       return (b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0);
     });
-  }, [stamps, effectiveCategory, searchQuery, selectedCondition, selectedRarity, sortBy]);
+  }, [stamps, effectiveCategory, searchQuery, selectedCondition, selectedRarity, sortBy, section, year]);
 
   return (
-    <section id="catalogo" className="py-16 bg-[#FAF8F0] min-h-[800px]">
+    <section id="catalogo" className="py-6 sm:py-8 bg-[#FAF8F0] min-h-[800px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header con revelado por scroll */}
-        <div 
-          ref={headerRef}
-          className={`text-center max-w-3xl mx-auto mb-10 transition-all duration-700 ease-out ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
-          <span className="text-xs font-bold tracking-widest text-[#8A6800] uppercase inline-block mb-1">
-            Galería Postal Soberana
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#102542]">
-            Catálogo Oficial de Piezas Filatélicas
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#5A554E]">
-            Examine las características técnicas de cada ejemplar, su estado de goma original y procedencia institucional.
-          </p>
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 gap-2 no-scrollbar mb-8">
-          {categoryFilters.map((cat) => {
-            const isActive = effectiveCategory === cat.slug;
-            return (
-              <button
-                key={cat.slug}
-                data-site-category={cat.slug}
-                aria-pressed={isActive}
-                onClick={() => selectCategory(cat.slug)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer ${
-                  isActive
-                    ? 'bg-[#FECC36] text-[#102542] font-black border-[#E5B728] shadow-sm'
-                    : 'bg-white text-[#5A554E] hover:text-[#102542] hover:bg-[#FAF5E6] hover:border-slate-300 border-[#E2DDD5] font-medium'
-                }`}
-              >
-                <span>{cat.name}</span>
+        <div className="mb-3 flex flex-wrap items-start gap-2">
+          <details className="group relative w-full sm:w-auto">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-[#D8D1C5] bg-white px-4 text-sm font-bold text-[#102542] focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
+              <Filter aria-hidden="true" className="h-4 w-4 shrink-0" />
+              {categoryFilters.find(cat => cat.slug === effectiveCategory)?.name || 'Todas las categorías'}
+              <span aria-hidden="true" className="ml-auto transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <div className="mt-2 grid gap-1 rounded-xl border border-[#E2DDD5] bg-white p-2 shadow-md sm:absolute sm:left-0 sm:z-20 sm:w-80">
+              {categoryFilters.map(cat => (
+                <button key={cat.slug} data-site-category={cat.slug} aria-pressed={effectiveCategory === cat.slug}
+                  onClick={event => {
+                    selectCategory(cat.slug);
+                    const menu = event.currentTarget.closest('details');
+                    if (menu) {
+                      menu.open = false;
+                      menu.querySelector('summary')?.focus();
+                    }
+                  }}
+                  className="flex min-h-10 items-center gap-2 rounded-lg px-3 py-1 text-left text-sm text-[#102542] hover:bg-[#FAF8F0] aria-pressed:bg-[#102542] aria-pressed:text-white">
+                  {categoryCover(cat.slug, stamps) && <Image src={categoryCover(cat.slug, stamps)!} width={36} height={32} alt="" className="h-8 w-9 shrink-0 object-contain" />}
+                  {cat.name}
+                </button>
+              ))}
+            </div>
+          </details>
+          <div className="inline-flex min-h-11 items-stretch rounded-xl border border-[#D8D1C5] bg-white p-1">
+            {['disponibilidad', 'patrimonio'].map(value => (
+              <button key={value} aria-pressed={section === value} onClick={() => setSection(value)}
+                className="rounded-lg px-3 py-1 text-sm font-bold text-[#102542] aria-pressed:bg-[#102542] aria-pressed:text-white">
+                {value === 'disponibilidad' ? 'Disponibilidad' : 'Patrimonio'}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
-
         {categoriesError && <p role="status" className="mb-4 text-sm text-red-700">{categoriesError}</p>}
         {!categoriesLoaded && !categoriesError && <p role="status" className="mb-4 text-sm text-slate-600">Cargando categorías…</p>}
 
         {/* Filters and Search Bar */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E2DDD5] shadow-sm mb-10 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E2DDD5] shadow-sm mb-4 flex flex-col xl:flex-row gap-4 items-center justify-between">
           
           {/* Search Input */}
           <div className="relative w-full md:w-80">
@@ -349,8 +333,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           </div>
 
           {/* Select Filters */}
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+          <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto">
             
+            <select aria-label="Año de emisión" value={year} onChange={e => setYear(e.target.value)}
+              className="rounded-lg border border-[#E2DDD5] bg-[#FAF8F0]/50 px-2.5 py-2 text-xs text-[#102542]">
+              <option value="all">Todos los años</option>
+              {[...new Set(stamps.map(item => item.year))].sort((a, b) => b - a).map(value => <option key={value}>{value}</option>)}
+            </select>
             {/* Condition Filter */}
             <div className="flex items-center gap-1 text-xs text-[#5A554E]">
               <Filter className="w-3.5 h-3.5 text-[#102542]" />
@@ -398,7 +387,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
         {/* Results Count */}
         <div className="flex items-center justify-between mb-6 text-xs text-[#5A554E]">
-          <span>Mostrando <strong>{filteredStamps.length}</strong> piezas de colección disponibles</span>
+          <span>Mostrando <strong>{filteredStamps.length}</strong> piezas de colección</span>
           {selectedCategory !== 'all' && (
             <button 
               onClick={() => { setSelectedCategory('all'); setSelectedCondition('all'); setSelectedRarity('all'); setSearchQuery(''); }}
