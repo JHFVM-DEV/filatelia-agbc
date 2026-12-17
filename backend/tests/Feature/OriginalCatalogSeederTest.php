@@ -19,7 +19,7 @@ class OriginalCatalogSeederTest extends TestCase
     public function test_seeder_contains_catalog_and_configuration_without_demo_activity(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $this->assertDatabaseCount('products', 48);
+        $this->assertDatabaseCount('products', 43);
         $this->assertDatabaseCount('categories', 6);
         $this->assertDatabaseCount('emissions', 5);
         $this->assertDatabaseCount('users', 3);
@@ -36,7 +36,7 @@ class OriginalCatalogSeederTest extends TestCase
         $this->assertSame('3.80', Product::where('catalog_code', 'BO.AGBC-1')->firstOrFail()->price);
         $this->assertSame('3.00', Product::where('catalog_code', 'BO.AGBC-41')->firstOrFail()->price);
         $this->seed(DatabaseSeeder::class);
-        $this->assertDatabaseCount('products', 48);
+        $this->assertDatabaseCount('products', 43);
         $this->assertDatabaseCount('users', 3);
     }
 

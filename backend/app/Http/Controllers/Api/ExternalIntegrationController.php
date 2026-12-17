@@ -148,10 +148,10 @@ class ExternalIntegrationController extends Controller
             return $deny;
         }
 
-        $query = Product::with(['category', 'emission']);
+        $query = Product::publicCatalog()->with(['category', 'emission']);
 
         // Si existen piezas configuradas específicamente para la vitrina del portal
-        $hasCustomShowcase = Product::where('is_in_showcase', true)->exists();
+        $hasCustomShowcase = Product::publicCatalog()->where('is_in_showcase', true)->exists();
         $isShowcase = $request->is('api/external/showcase');
 
         if ($isShowcase || ($hasCustomShowcase && !$request->has('featured') && !$request->has('category') && !$request->has('search'))) {
@@ -194,7 +194,7 @@ class ExternalIntegrationController extends Controller
         // Si no hubieron piezas suficientes y no se filtró específicamente, completar
         if (!$isShowcase && !$hasCustomShowcase && $products->count() < 4 && !$request->has('category') && !$request->has('search')) {
             $ids = $products->pluck('id')->toArray();
-            $more = Product::with(['category', 'emission'])
+            $more = Product::publicCatalog()->with(['category', 'emission'])
 
                 ->whereNotIn('id', $ids)
                 ->orderBy('id', 'desc')
@@ -231,7 +231,7 @@ class ExternalIntegrationController extends Controller
             return $deny;
         }
 
-        $product = Product::with(['category', 'emission'])
+        $product = Product::publicCatalog()->with(['category', 'emission'])
             ->where(function ($q) use ($slug) {
                 $q->where('slug', $slug);
                 if (is_numeric($slug)) {
@@ -249,7 +249,7 @@ class ExternalIntegrationController extends Controller
         }
 
         // Buscar piezas relacionadas de la misma categoría
-        $related = Product::with(['category'])
+        $related = Product::publicCatalog()->with(['category'])
             ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
 

@@ -11,6 +11,18 @@ class Product extends Model
 {
     use HasFactory;
 
+    // Fichas individuales antiguas que muestran la imagen del conjunto completo.
+    public function scopePublicCatalog($query)
+    {
+        return $query->whereNotIn('slug', [
+            '50-anos-abolicion-pongueaje-mitaje-1995-190',
+            'cefilco-homenaje-cfc-cochabamba-2007',
+            'camara-nacional-industrias-75-anos-2007-9bs',
+            'navidad-arte-sacro-epifania-2007',
+            'navidad-arte-sacro-sagrada-familia-2007',
+        ]);
+    }
+
     protected $fillable = [
         'name',
         'slug',

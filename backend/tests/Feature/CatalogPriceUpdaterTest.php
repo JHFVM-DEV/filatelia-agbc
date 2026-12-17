@@ -24,15 +24,16 @@ class CatalogPriceUpdaterTest extends TestCase
         ], $values));
     }
 
-    public function test_all_48_prices_match_the_supplied_table_and_both_seed_catalogs(): void
+    public function test_all_43_prices_match_the_supplied_table_and_both_seed_catalogs(): void
     {
-        $prices = ['3.80','6.00','6.00','6.00','6.00','6.00','8.50','6.00','6.50','2.90','1.90','6.00','3.50','12.00','9.00','4.00','6.50','3.50','10.50','6.50','6.50','6.50','5.50','5.50','5.50','7.50','10.50','1.50','2.50','3.50','2.50','2.50','10.50','10.50','1.50','2.00','18.00','14.00','100.00','0.50','3.00','20.00','20.00','50.00','4.00','2.30','10.00','16.00'];
+        $prices = ['3.80','6.00','6.00','6.00','6.00','6.00','8.50','6.00','6.50','4.80','9.50','21.00','14.00','10.50','6.50','6.50','6.50','5.50','5.50','5.50','7.50','10.50','1.50','2.50','3.50','2.50','2.50','10.50','10.50','1.50','2.00','18.00','14.00','100.00','0.50','3.00','20.00','20.00','50.00','4.00','2.30','10.00','16.00'];
         $entries = app(CatalogPriceUpdater::class)->entries();
-        $this->assertCount(48, $entries);
+        $this->assertCount(43, $entries);
         $seed = file_get_contents(database_path('seeders/DatabaseSeeder.php'));
         $frontend = file_get_contents(base_path('../frontend/src/data/stamps.ts'));
+        $codes = array_values(array_diff(range(1, 48), [11, 13, 15, 17, 18]));
         foreach ($entries as $index => $entry) {
-            $this->assertSame('BO.AGBC-' . ($index + 1), $entry['catalog_code']);
+            $this->assertSame('BO.AGBC-' . $codes[$index], $entry['catalog_code']);
             $this->assertSame($prices[$index], $entry['price']);
             $this->assertSame('Bs ' . $prices[$index], $entry['face_value']);
             if ($entry['slug'] === null) {
@@ -56,7 +57,7 @@ class CatalogPriceUpdaterTest extends TestCase
         $product->update(['slug' => $entry['slug']]);
         $result = app(CatalogPriceUpdater::class)->run();
         $this->assertCount(1, $result['changes']);
-        $this->assertCount(47, $result['missing']);
+        $this->assertCount(42, $result['missing']);
         $this->assertNull($result['backup']);
         $this->assertSame('185.00', $product->fresh()->price);
         $this->assertSame(1, Product::count());
@@ -76,10 +77,10 @@ class CatalogPriceUpdaterTest extends TestCase
         Cache::put('product_slug_' . $updater->entries()[0]['slug'], 'stale');
         $result = $updater->run(true);
         try {
-            $this->assertCount(47, $result['changes']);
+            $this->assertCount(42, $result['changes']);
             $this->assertCount(1, $result['missing']);
             $this->assertFileExists($result['backup']);
-            $this->assertCount(47, json_decode(file_get_contents($result['backup']), true));
+            $this->assertCount(42, json_decode(file_get_contents($result['backup']), true));
             $this->assertSame($original, Product::orderBy('id')->get()->map(fn ($p) => $p->only(['id','slug','name','stock','is_active','vault_notes']))->all());
             $this->assertSame('185.00', $unrelated->fresh()->price);
             foreach ($updater->entries() as $entry) {

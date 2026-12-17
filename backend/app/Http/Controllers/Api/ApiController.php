@@ -39,7 +39,7 @@ class ApiController extends Controller
 
         if (!$hasCustomFilters) {
             $products = Cache::remember('public_catalog_default', 60, function () {
-                return Product::with(['category', 'emission'])
+                return Product::publicCatalog()->with(['category', 'emission'])
                     ->orderBy('id', 'desc')
                     ->get();
             });
@@ -52,7 +52,7 @@ class ApiController extends Controller
             ]);
         }
 
-        $query = Product::with(['category', 'emission']);
+        $query = Product::publicCatalog()->with(['category', 'emission']);
 
         if ($request->filled('category')) {
             $query->whereHas('category', function ($q) use ($request) {
@@ -120,7 +120,7 @@ class ApiController extends Controller
     public function getProductBySlug(string $slug): JsonResponse
     {
         $product = Cache::remember("product_slug_{$slug}", 300, function () use ($slug) {
-            return Product::with(['category', 'emission'])->where('slug', $slug)->first();
+            return Product::publicCatalog()->with(['category', 'emission'])->where('slug', $slug)->first();
         });
 
         if (!$product) {
@@ -142,7 +142,7 @@ class ApiController extends Controller
     public function getCategories(): JsonResponse
     {
         $categories = Cache::remember('public_categories_list', 300, function () {
-            return Category::withCount('products')->orderBy('sort_order')->get();
+            return Category::withCount(['products' => fn ($query) => $query->publicCatalog()])->orderBy('sort_order')->get();
         });
 
         return response()->json([
@@ -157,7 +157,7 @@ class ApiController extends Controller
     public function getEmissions(): JsonResponse
     {
         $emissions = Cache::remember('public_emissions_list', 300, function () {
-            return Emission::withCount('products')->orderBy('year', 'desc')->get();
+            return Emission::withCount(['products' => fn ($query) => $query->publicCatalog()])->orderBy('year', 'desc')->get();
         });
 
         return response()->json([
@@ -206,7 +206,7 @@ class ApiController extends Controller
             $itemsData = [];
 
             foreach (collect($validated['items'])->sortBy('product_id') as $item) {
-                $product = Product::whereKey($item['product_id'])->lockForUpdate()->firstOrFail();
+                $product = Product::publicCatalog()->whereKey($item['product_id'])->lockForUpdate()->firstOrFail();
                 if (!$product->is_active) {
                     throw \Illuminate\Validation\ValidationException::withMessages(['items' => "La compra de {$product->name} está deshabilitada."]);
                 }

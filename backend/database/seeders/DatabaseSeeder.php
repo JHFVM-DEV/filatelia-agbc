@@ -409,11 +409,11 @@ class DatabaseSeeder extends Seeder
         Product::firstOrCreate(
             ['slug' => '50-anos-abolicion-pongueaje-mita-1995'],
             [
-                'name' => '50 Años de la Abolición del Pongueaje y Mitaje (1945 - 1995) — Sello 2.90 Bs',
+                'name' => 'Díptico Abolición del Pongueaje y Mitaje (1995)',
                 'catalog_code' => 'BO.AGBC-10',
                 'category_id' => $catDipticos->id,
                 'emission_id' => $emisionHistoria->id,
-                'price' => 2.90,
+                'price' => 4.80,
                 'face_value' => 'Bs 4.80 (2.90 + 1.90; díptico completo)',
                 'year' => 1995,
                 'country' => 'Bolivia',
@@ -435,43 +435,15 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Product::firstOrCreate(
-            ['slug' => '50-anos-abolicion-pongueaje-mitaje-1995-190'],
-            [
-                'name' => '50 Años de la Abolición del Pongueaje y Mitaje (1945 - 1995) — Sello 1.90 Bs',
-                'catalog_code' => 'BO.AGBC-11',
-                'category_id' => $catDipticos->id,
-                'emission_id' => $emisionHistoria->id,
-                'price' => 1.90,
-                'face_value' => 'Bs 4.80 (2.90 + 1.90; díptico completo)',
-                'year' => 1995,
-                'country' => 'Bolivia',
-                'condition' => 'MINT_NH',
-                'rarity' => 'VERY_RARE',
-                'certified' => true,
-                'stock' => 0,
-                'perforation' => '12.5 x 12.5 dentado clásico',
-                'printing_technique' => 'Offset policromado por Industrias Offset Color S.R.L.',
-                'paper_type' => 'Papel filatélico sin filigrana 1995',
-                'gum_condition' => 'Goma virgen de época',
-                'dimensions' => '74 x 36 mm (Díptico unido)',
-                'front_image' => '/images/stamps/sello-50-anos-abolicion-pongueaje-y-mita-1995.png',
-                'back_image' => '/images/stamps/sello-50-anos-abolicion-pongueaje-y-mita-1995.png',
-                'is_featured' => false,
-                'is_active' => false,
-                'description' => 'Sello conmemorativo de 1.90 Bs que ilustra la abolición del pongueaje campesino y la reivindicación de las comunidades originarias del Decreto Histórico de 1945.',
-                'historical_context' => 'Impreso en 1995 por Industrias Offset Color S.R.L. conmemorando los 50 años de los históricos decretos de mayo de 1945.',
-            ]
-        );
 
         Product::firstOrCreate(
             ['slug' => 'bodas-de-oro-cefilco-cochabamba-2007'],
             [
-                'name' => 'Díptico Bodas de Oro CEFILCO — Centro Filatélico Cochabamba (1957 - 2007) 6.00 Bs',
+                'name' => 'Díptico Bodas de Oro CEFILCO (2007)',
                 'catalog_code' => 'BO.AGBC-12',
                 'category_id' => $catDipticos->id,
                 'emission_id' => $emisionCultura->id,
-                'price' => 6.00,
+                'price' => 9.50,
                 'face_value' => 'Bs 9.50 (6.00 + 3.50; díptico completo)',
                 'year' => 2007,
                 'country' => 'Bolivia',
@@ -493,43 +465,15 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Product::firstOrCreate(
-            ['slug' => 'cefilco-homenaje-cfc-cochabamba-2007'],
-            [
-                'name' => 'Díptico Bodas de Oro CEFILCO — Homenaje Centro Filatélico Cochabamba 3.50 Bs',
-                'catalog_code' => 'BO.AGBC-13',
-                'category_id' => $catDipticos->id,
-                'emission_id' => $emisionCultura->id,
-                'price' => 3.50,
-                'face_value' => 'Bs 9.50 (6.00 + 3.50; díptico completo)',
-                'year' => 2007,
-                'country' => 'Bolivia',
-                'condition' => 'MINT_NH',
-                'rarity' => 'VERY_RARE',
-                'certified' => true,
-                'stock' => 0,
-                'perforation' => '13.5 x 13.5 continuo',
-                'printing_technique' => 'Offset a todo color con fotografía panorámica de Cochabamba',
-                'paper_type' => 'Papel couché filatélico brillante',
-                'gum_condition' => 'Goma mate original intacta',
-                'dimensions' => '80 x 32 mm',
-                'front_image' => '/images/stamps/sello-bodas-de-oro-cefilco-cochabamba-2007.png',
-                'back_image' => '/images/stamps/sello-bodas-de-oro-cefilco-cochabamba-2007.png',
-                'is_featured' => false,
-                'is_active' => false,
-                'description' => 'Homenaje de 3.50 Bs al Centro Filatélico Cochabamba (CFC), destacando el patrimonio epistolar y la tradición coleccionista del valle boliviano.',
-                'historical_context' => 'Homenaje a los 50 años de difusión del coleccionismo y la investigación filatélica en el valle cochabambino.',
-            ]
-        );
 
         Product::firstOrCreate(
             ['slug' => 'camara-nacional-industrias-75-anos-2007'],
             [
-                'name' => '75 Años Cámara Nacional de Industrias — Desarrollo Nacional 12.00 Bs',
+                'name' => 'Díptico 75 años de la Cámara Nacional de Industrias (2007)',
                 'catalog_code' => 'BO.AGBC-14',
                 'category_id' => $catDipticos->id,
                 'emission_id' => $emisionDesarrollo->id,
-                'price' => 12.00,
+                'price' => 21.00,
                 'face_value' => 'Bs 21.00 (12.00 + 9.00; díptico completo)',
                 'year' => 2007,
                 'country' => 'Bolivia',
@@ -551,43 +495,15 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Product::firstOrCreate(
-            ['slug' => 'camara-nacional-industrias-75-anos-2007-9bs'],
-            [
-                'name' => '75 Años Cámara Nacional de Industrias — Promoviendo la Producción 9.00 Bs',
-                'catalog_code' => 'BO.AGBC-15',
-                'category_id' => $catDipticos->id,
-                'emission_id' => $emisionDesarrollo->id,
-                'price' => 9.00,
-                'face_value' => 'Bs 21.00 (12.00 + 9.00; díptico completo)',
-                'year' => 2007,
-                'country' => 'Bolivia',
-                'condition' => 'MINT_NH',
-                'rarity' => 'VERY_RARE',
-                'certified' => true,
-                'stock' => 0,
-                'perforation' => '14 x 14 peine continuo',
-                'printing_technique' => 'Offset polícromo sobre diseño conceptual metalmecánico y mapa nacional',
-                'paper_type' => 'Papel satinado de seguridad CNI',
-                'gum_condition' => 'Goma virgen intacta',
-                'dimensions' => '80 x 32 mm (Díptico unido)',
-                'front_image' => '/images/stamps/sello-camara-nacional-de-industrias-75-anos-2007.png',
-                'back_image' => '/images/stamps/sello-camara-nacional-de-industrias-75-anos-2007.png',
-                'is_featured' => false,
-                'is_active' => false,
-                'description' => 'Sello de 9.00 Bs de la Cámara Nacional de Industrias (CNI), promoviendo la producción nacional manufacturera y el empleo en Bolivia.',
-                'historical_context' => 'Diseño conjunto de Jackeline Arteaga y Guido Mallia impreso por Ind. Lara Bisch S.A.',
-            ]
-        );
 
         Product::firstOrCreate(
             ['slug' => 'navidad-arte-sacro-triptico-2007'],
             [
-                'name' => 'Tríptico Arte Sacro — Adoración de los Pastores (Navidad 2007) 4.00 Bs',
+                'name' => 'Tríptico Arte Sacro — Navidad 2007 (Pastores, Epifanía y Sagrada Familia)',
                 'catalog_code' => 'BO.AGBC-16',
                 'category_id' => $catDipticos->id,
                 'emission_id' => $emisionCultura->id,
-                'price' => 4.00,
+                'price' => 14.00,
                 'face_value' => 'Bs 14.00 (4.00 + 6.50 + 3.50; tríptico completo)',
                 'year' => 2007,
                 'country' => 'Bolivia',
@@ -609,63 +525,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Product::firstOrCreate(
-            ['slug' => 'navidad-arte-sacro-epifania-2007'],
-            [
-                'name' => 'Tríptico Arte Sacro — Epifanía (Navidad 2007) 6.50 Bs',
-                'catalog_code' => 'BO.AGBC-17',
-                'category_id' => $catDipticos->id,
-                'emission_id' => $emisionCultura->id,
-                'price' => 6.50,
-                'face_value' => 'Bs 14.00 (4.00 + 6.50 + 3.50; tríptico completo)',
-                'year' => 2007,
-                'country' => 'Bolivia',
-                'condition' => 'MINT_NH',
-                'rarity' => 'VERY_RARE',
-                'certified' => true,
-                'stock' => 0,
-                'perforation' => '13.5 x 13.5 peine',
-                'printing_technique' => 'Offset polícromo de alta resolución sobre arte barroco virreinal',
-                'paper_type' => 'Papel tizado postal de seguridad 102g',
-                'gum_condition' => 'Goma original vegetal intacta',
-                'dimensions' => '105 x 45 mm (Tríptico completo)',
-                'front_image' => '/images/stamps/sello-navidad-arte-sacro-triptico-2007.png',
-                'back_image' => '/images/stamps/sello-navidad-arte-sacro-triptico-2007.png',
-                'is_featured' => false,
-                'is_active' => false,
-                'description' => 'Sello de 6.50 Bs representando la ',
-                'historical_context' => 'Emisión navideña oficial de Correos de Bolivia que rescata el acervo pictórico colonial y virreinal conservado en los museos nacionales.',
-            ]
-        );
 
-        Product::firstOrCreate(
-            ['slug' => 'navidad-arte-sacro-sagrada-familia-2007'],
-            [
-                'name' => 'Tríptico Arte Sacro — Sagrada Familia (Navidad 2007) 3.50 Bs',
-                'catalog_code' => 'BO.AGBC-18',
-                'category_id' => $catDipticos->id,
-                'emission_id' => $emisionCultura->id,
-                'price' => 3.50,
-                'face_value' => 'Bs 14.00 (4.00 + 6.50 + 3.50; tríptico completo)',
-                'year' => 2007,
-                'country' => 'Bolivia',
-                'condition' => 'MINT_NH',
-                'rarity' => 'VERY_RARE',
-                'certified' => true,
-                'stock' => 0,
-                'perforation' => '13.5 x 13.5 peine',
-                'printing_technique' => 'Offset polícromo de alta resolución sobre arte barroco virreinal',
-                'paper_type' => 'Papel tizado postal de seguridad 102g',
-                'gum_condition' => 'Goma original vegetal intacta',
-                'dimensions' => '105 x 45 mm (Tríptico completo)',
-                'front_image' => '/images/stamps/sello-navidad-arte-sacro-triptico-2007.png',
-                'back_image' => '/images/stamps/sello-navidad-arte-sacro-triptico-2007.png',
-                'is_featured' => false,
-                'is_active' => false,
-                'description' => 'Sello de 3.50 Bs representando a la ',
-                'historical_context' => 'Emisión navideña oficial de Correos de Bolivia que rescata el acervo pictórico colonial y virreinal conservado en los museos nacionales.',
-            ]
-        );
 
         Product::firstOrCreate(
             ['slug' => 'conjefamer-xlvii-fuerzas-aereas-2007'],
